@@ -1,8 +1,18 @@
 ---
 import "../styles/global.css";
+import { getImage } from "astro:assets";
 import { Image } from "astro:assets";
 import logo from "/public/4goodthings-logo-center_1.png";
 import { SocialButton } from "./CustomAwesomeButton";
+
+import footerBackground from "../assets/pattern-color/forest-green.png";
+
+const patternBg = await getImage({
+  src: footerBackground,
+  format: "avif",
+  quality: 80,
+  width: 1440,
+})
 
 const whatsappButton = {
   href: "https://wa.me/6281113805807?text=Hi%20I'm%20interested%20in%20your%20products",
@@ -26,7 +36,9 @@ const mailButton = {
 };
 ---
 
-<footer class="section pt-20 pb-10 bg-forest-shadow">
+<footer 
+class="section pt-20 pb-10"
+style={`background-image: url('${patternBg.src}');`}>
   <div class="w-auto flex flex-col gap-custom-xl items-center">
     <div
       class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 gap-x-custom-l gap-y-custom-xl max-md:flex max-md:flex-col max-md:gap-custom-xl max-md:items-center max-md:mx-6 max-xl:mx-10 max-lg:flex">
