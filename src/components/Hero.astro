@@ -31,64 +31,21 @@ const downloadButton = {
 <section id="hero" class="section py-custom-xl-2xl bg-warm-alabaster">
   <div class="wrapper">
     <div
-      class="order-1 max-md:order-2 col-span-6 col-end-7 flex flex-col justify-center items-start gap-5 max-md:items-center">
-      <h1 class="flex flex-col text-deep-pine-charcoal max-md:text-center">
-        <span class="text-green">Good Things</span> are Coming to You
+      class="order-1 col-span-12 col-end-13 grid grid-cols-12 gap-x-custom-2xs max-md:flex max-md:flex-col max-md:items-center max-md:gap-custom-s-m">
+      <h1 class="col-start-1 col-span-3 text-heading-small max-w-text-heading-small text-deep-pine-charcoal max-md:text-center">
+        Good Things are Coming to You
       </h1>
-      <p class="body-large text-muted-moss max-md:text-center">
+      <p class="col-span-4 col-end-13 text-body-small text-muted-moss max-md:text-center">
         We are reducing plastic waste that ends up in the ocean and landfills by
         giving it a second life and turn it into something impactful.
       </p>
-      <ul
-        class="main-cta flex gap-custom-s max-md:flex-col max-md:gap-custom-m max-md:items-center">
-        <li class="md:max-lg:hidden">
-          <PrimaryButton
-            client:load
-            transition:persist
-            href={learnMoreButton.href}
-            active={learnMoreButton.active}
-            size={learnMoreButton.size}>
-            {learnMoreButton.children}
-          </PrimaryButton>
-        </li>
-        <li class="max-md:hidden lg:hidden">
-          <PrimaryButton
-            client:load
-            transition:persist
-            href={learnMoreButton.href}
-            active={learnMoreButton.active}
-            size="medium">
-            {learnMoreButton.children}
-          </PrimaryButton>
-        </li>
-        <li class="md:max-lg:hidden">
-          <DownloadButton
-            client:load
-            transition:persist
-            href={downloadButton.href}
-            active={downloadButton.active}
-            size={downloadButton.size}>
-            {downloadButton.children}
-          </DownloadButton>
-        </li>
-        <li class="max-md:hidden lg:hidden">
-          <DownloadButton
-            client:load
-            transition:persist
-            href={downloadButton.href}
-            active={downloadButton.active}
-            size="medium">
-            {downloadButton.children}
-          </DownloadButton>
-        </li>
-      </ul>
     </div>
     <div
-      class="order-2 max-md:order-1 col-span-6 col-end-13 grid grid-cols-6 grid-rows-2 gap-x-custom-xs-s gap-y-custom-xs-s max-md:grid-cols-2">
+      class="order-2 col-span-12 col-end-13 grid grid-cols-6 grid-rows-2 gap-x-custom-xs-s gap-y-custom-xs-s max-md:grid-cols-2">
       <div
         class="col-start-1 col-end-4 row-start-1 row-end-2 flex justify-center items-center max-md:col-start-1 max-md:col-end-2">
         <Image
-          class="thing thing-1 h-auto w-22 rounded-lg"
+          class="thing thing-1 h-auto w-22"
           src={hexCoaster}
           priority
           alt="A red-colored hexagonal coaster made from recycled plastic sheet"
@@ -97,7 +54,7 @@ const downloadButton = {
       <div
         class="col-start-4 col-end-7 row-start-1 row-end-2 flex justify-center items-center max-md:col-start-2 max-md:col-end-3">
         <Image
-          class="thing thing-2 h-auto w-36 rounded-lg"
+          class="thing thing-2 h-auto w-36"
           src={whiteStool}
           priority
           alt="A white-blue-colored stool made from recycled plastic sheet"
@@ -106,7 +63,7 @@ const downloadButton = {
       <div
         class="col-start-4 col-end-7 row-start-2 row-end-3 flex justify-center items-center max-md:col-start-2 max-md:col-end-3">
         <Image
-          class="thing thing-3 h-auto w-30 rounded-lg"
+          class="thing thing-3 h-auto w-30"
           src={tissueBox}
           priority
           alt="A green-colored tissue box made from recycled plastic sheet"
@@ -115,7 +72,7 @@ const downloadButton = {
       <div
         class="col-start-1 col-end-4 row-start-2 row-end-3 flex justify-center items-center max-md:col-start-1 max-md:col-end-2">
         <Image
-          class="thing thing-4 h-auto w-64 rounded-lg"
+          class="thing thing-4 h-auto w-64"
           src={orangeSqTable}
           priority
           alt="An orange-colored square table made from recycled plastic sheet"
@@ -123,6 +80,9 @@ const downloadButton = {
       </div>
     </div>
   </div>
+  <div class="w-full bottom-0 max-md:hidden">
+      <span class="block w-full whitespace-nowrap text-center font-display text-[clamp(5rem,10vw,24rem)] text-green">#crafted4purpose</span>
+    </div>
 </section>
 
 <script>
