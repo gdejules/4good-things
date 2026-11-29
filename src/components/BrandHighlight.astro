@@ -1,11 +1,20 @@
 ---
 import "../styles/global.css";
 import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import alohaTrash from "/src/assets/aloha-trash-3.jpeg";
 import alohaPressing from "/src/assets/aloha-pressing.png";
 import { PrimaryButton } from "./CustomAwesomeButton";
 import { getCollection } from "astro:content";
 import StatCard from "./StatCard.astro";
+import aboutSectionBG from "../assets/pattern-color/spirit-green.png";
+
+const aboutPatternBg = await getImage({
+  src: aboutSectionBG,
+  format: "avif",
+  quality: 100,
+  width: 1440,
+})
 
 const learnMoreButton = {
   children: "Learn more",
@@ -19,7 +28,12 @@ const allStats = await getCollection("stats");
 ---
 
 <section id="brand-highlight" class="section flex flex-col gap-custom-xl-2xl">
-  <div class="bg-soft-sand">
+  <div class="bg-soft-sand" 
+  style={`background-image: linear-gradient(
+  rgb(0 0 0 / 20%),
+  rgb(0 0 0 / 20%)
+), url('${aboutPatternBg.src}');
+background-size: cover;`}>
     <div
       class="max-w-6xl mx-auto py-custom-3xl flex flex-col gap-custom-xs max-md:mx-6 max-xl:mx-10">
       <h2
