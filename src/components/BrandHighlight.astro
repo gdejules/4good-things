@@ -29,7 +29,7 @@ const learnMoreButton = {
 const allStats = await getCollection("stats");
 ---
 
-<section id="brand-highlight" class="section flex flex-col gap-custom-xl-2xl">
+<section id="brand-highlight" class="section flex flex-col gap-custom-xl-2xl bg-soft-sand ">
   <div class="bg-soft-sand" 
   style={`background-image: linear-gradient(
   rgb(0 0 0 / 20%),
@@ -130,39 +130,8 @@ background-size: cover;`}>
       {allStats.map((s) => <StatCard stat={s} />)}
     </div>
   </div>
-  <div class="section-highlight bg-soft-sand">
-    <div
-      class="max-w-6xl mx-auto py-custom-3xl flex flex-col gap-custom-xs max-md:mx-6 max-xl:mx-10">
-      <h3
-        class="second-highlight-text text-heading-super max-w-text-heading-super tracking-wide text-deep-pine-charcoal flex flex-col gap-custom-xs">
-        <span>
-          We focus on <span class="text-green">reducing plastic waste</span> that
-          ends up in the ocean and landfills.
-        </span>
-        <span>
-          by doing so, we <span class="text-green"
-            >give plastic waste a second life</span
-          > and turn it into something useful.
-        </span>
-      </h3>
-    </div>
-  </div>
   <div
     class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 auto-rows-auto pb-custom-3xl gap-x-custom-2xs gap-y-custom-l items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-lg:pb-custom-2xl max-xl:mx-10">
-    <div
-      class="col-span-6 col-end-7 flex flex-col gap-custom-m max-md:order-2 max-md:items-center">
-      {allStats.map((s) => <StatCard stat={s} />)}
-    </div>
-    <div
-      class="col-span-6 col-end-13 px-custom-l-xl py-custom-l-xl max-md:order-1 max-md:px-custom-s-l">
-      <Image
-        class="object-cover object-center w-full aspect-video rounded-2xl rotate-6 shadow-tl-solid-honey"
-        src={alohaPressing}
-        alt="plastic glass trashes"
-        layout="constrained"
-        format="webp"
-      />
-    </div>
     <div
       class="col-span-12 row-end-3 justify-self-center mt-custom-l max-md:order-3">
       <PrimaryButton
@@ -199,17 +168,6 @@ background-size: cover;`}>
       },
     });
 
-    let otherTL = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".section-highlight",
-        toggleActions: "play none reverse restart",
-        markers: false,
-        start: "top bottom-=20%",
-        end: "center top+=40%",
-        scrub: 1,
-      },
-    });
-
     let split1 = SplitText.create(".about-us", {
       type: "words",
     });
@@ -227,18 +185,6 @@ background-size: cover;`}>
       opacity: 0,
       stagger: 0.3,
       ease: "none",
-    });
-
-    let split3 = SplitText.create(".second-highlight-text", {
-      type: "words",
-      wordsClass: "word",
-    });
-
-    otherTL.from(split3.words, {
-      y: 100,
-      opacity: 0,
-      stagger: 0.3,
-      ease: "power2.in",
     });
   }
 
