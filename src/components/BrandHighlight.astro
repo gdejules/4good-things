@@ -8,6 +8,7 @@ import { PrimaryButton } from "./CustomAwesomeButton";
 import { getCollection } from "astro:content";
 import StatCard from "./StatCard.astro";
 import aboutSectionBG from "../assets/pattern-color/spirit-green.png";
+import alohaTrashSorting from "../assets/about/aloha-trash-sorting.jpg";
 
 const aboutPatternBg = await getImage({
   src: aboutSectionBG,
@@ -53,29 +54,29 @@ background-size: cover;`}>
   <div
     class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 auto-rows-auto gap-x-custom-2xs items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-xl:mx-10">
     <h3
-      class="col-span-12 row-span-1 row-end-2 text-heading-medium max-w-text-heading-medium text-orange max-md:text-center">
+      class="col-span-6 col-end-7 row-span-1 row-end-2 text-heading-medium max-w-text-heading-medium text-orange max-md:text-center">
       the world is producing 430 million tonnes of plastic per year
     </h3>
     <div
-      class="order-1 col-span-6 col-end-7 row-span-1 row-end-3 px-custom-l-xl py-custom-l-xl max-md:px-custom-s-l">
+      class="order-2 col-span-6 col-end-13 row-span-3 row-end-5 px-custom-l-xl py-custom-l-xl max-md:px-custom-s-l">
       <Image
         class="object-cover object-center w-full aspect-auto rounded-2xl -rotate-6 shadow-tl-solid-honey"
-        src={alohaTrash}
+        src={alohaTrashSorting}
         alt="plastic glass trashes"
         layout="constrained"
         format="webp"
       />
     </div>
     <div
-      class="order-2 col-span-6 col-end-13 row-span-1 row-end-3 flex flex-col gap-custom-m">
+      class="order-1 col-span-6 col-end-7 row-span-1 row-end-3 flex flex-col gap-custom-m">
       <div
-        class="flex flex-col gap-custom-2xs font-body py-custom-xs-s px-custom-s-m rounded-2xl shadow-soft-tl-solid-soft-sand">
+        class="flex flex-col gap-custom-2xs font-body py-custom-xs-s border-b-2 border-b-orange">
         <span
           class="text-body-large max-w-text-body-large font-bold text-deep-pine-charcoal max-md:text-center"
           >46% of plastic waste is landfilled.</span
         >
         <span
-          class="text-body-normal max-w-text-body-normal font-normal text-deep-pine-charcoal max-md:text-center"
+          class="text-body-normal max-w-text-body-normal font-normal text-muted-moss max-md:text-center"
           >Plastic makes up the biggest, and most harmful, representing at least
           85% of total marine waste.</span
         >
@@ -85,14 +86,14 @@ background-size: cover;`}>
         >
       </div>
       <div
-        class="flex flex-col gap-custom-2xs font-body py-custom-xs-s px-custom-s-m rounded-2xl shadow-soft-tl-solid-soft-sand">
+        class="flex flex-col gap-custom-2xs font-body py-custom-xs-s border-b-2 border-b-orange">
         <span
           class="text-body-large max-w-text-body-large font-bold text-deep-pine-charcoal max-md:text-center"
           >Indonesia is world's fifth-largest contributor to plastic waste in
           the ocean.</span
         >
         <span
-          class="text-body-normal max-w-text-body-normal font-normal text-deep-pine-charcoal max-md:text-center"
+          class="text-body-normal max-w-text-body-normal font-normal text-muted-moss max-md:text-center"
           >More than 60% of the total plastic waste is mismanaged.</span
         >
         <span
@@ -101,6 +102,11 @@ background-size: cover;`}>
         >
       </div>
     </div>
+    <h3
+      class="col-span-6 col-end-7 row-span-1 row-end-5 text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal max-md:text-center">
+      We focus on reducing plastic waste that
+          ends up in the ocean and landfills.
+    </h3>
   </div>
   <div class="section-highlight bg-soft-sand">
     <div
