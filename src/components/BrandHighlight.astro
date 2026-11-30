@@ -29,8 +29,8 @@ const learnMoreButton = {
 const allStats = await getCollection("stats");
 ---
 
-<section id="brand-highlight" class="section flex flex-col gap-custom-xl-2xl bg-soft-sand ">
-  <div class="bg-soft-sand" 
+<section id="brand-highlight" class="section pb-custom-3xl flex flex-col gap-custom-xl-2xl bg-soft-sand">
+  <div class="py-custom-2xl" 
   style={`background-image: linear-gradient(
   rgb(0 0 0 / 20%),
   rgb(0 0 0 / 20%)
@@ -53,7 +53,7 @@ background-size: cover;`}>
     </div>
   </div>
   <div
-    class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 auto-rows-auto gap-x-custom-2xs gap-y-custom-l-m items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-xl:mx-10">
+    class="max-w-6xl mx-auto py-custom-2xl grid grid-cols-12 grid-rows-1 auto-rows-auto gap-x-custom-2xs gap-y-custom-l-m items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-xl:mx-10">
     <h3
       class="col-span-6 col-end-7 row-span-1 row-end-2 text-heading-medium max-w-text-heading-medium text-orange max-md:text-center">
       the world is producing 430 million tonnes of plastic per year
@@ -129,11 +129,8 @@ background-size: cover;`}>
       class="order-2 col-span-4 col-end-11 row-span-1 row-end-11 flex flex-col gap-custom-m max-md:order-2 max-md:items-center">
       {allStats.map((s) => <StatCard stat={s} />)}
     </div>
-  </div>
-  <div
-    class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 auto-rows-auto pb-custom-3xl gap-x-custom-2xs gap-y-custom-l items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-lg:pb-custom-2xl max-xl:mx-10">
     <div
-      class="col-span-12 row-end-3 justify-self-center mt-custom-l max-md:order-3">
+      class="col-span-12 row-span-1 row-end-12 justify-self-center my-custom-l max-md:order-3">
       <PrimaryButton
         client:load
         transition:persist
