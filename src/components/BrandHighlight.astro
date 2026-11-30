@@ -9,6 +9,7 @@ import { getCollection } from "astro:content";
 import StatCard from "./StatCard.astro";
 import aboutSectionBG from "../assets/pattern-color/spirit-green.png";
 import alohaTrashSorting from "../assets/about/aloha-trash-sorting.jpg";
+import signatureProducts from "../assets/about/white-stools.jpg";
 
 const aboutPatternBg = await getImage({
   src: aboutSectionBG,
@@ -52,15 +53,15 @@ background-size: cover;`}>
     </div>
   </div>
   <div
-    class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 auto-rows-auto gap-x-custom-2xs items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-xl:mx-10">
+    class="max-w-6xl mx-auto grid grid-cols-12 grid-rows-1 auto-rows-auto gap-x-custom-2xs gap-y-custom-l-m items-center max-md:flex max-md:flex-col max-md:gap-custom-s max-md:mx-6 max-xl:mx-10">
     <h3
       class="col-span-6 col-end-7 row-span-1 row-end-2 text-heading-medium max-w-text-heading-medium text-orange max-md:text-center">
       the world is producing 430 million tonnes of plastic per year
     </h3>
     <div
-      class="order-2 col-span-6 col-end-13 row-span-3 row-end-5 px-custom-l-xl py-custom-l-xl max-md:px-custom-s-l">
+      class="order-2 col-span-5 col-end-13 row-span-3 row-end-6 px-custom-l-xl py-custom-l-xl max-md:px-custom-s-l">
       <Image
-        class="object-cover object-center w-full aspect-auto rounded-2xl -rotate-6 shadow-tl-solid-honey"
+        class="object-cover object-center w-full aspect-auto rounded-2xl -rotate-3 shadow-tl-solid-honey"
         src={alohaTrashSorting}
         alt="plastic glass trashes"
         layout="constrained"
@@ -103,10 +104,31 @@ background-size: cover;`}>
       </div>
     </div>
     <h3
-      class="col-span-6 col-end-7 row-span-1 row-end-5 text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal max-md:text-center">
-      We focus on reducing plastic waste that
-          ends up in the ocean and landfills.
+      class="col-span-6 col-end-7 row-span-1 row-end-6 py-custom-xl-m text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal max-md:text-center">
+      We focus on reducing plastic waste that ends up in the ocean and landfills.
     </h3>
+    <h3
+      class="col-span-6 col-end-13 row-span-1 row-end-7 py-custom-2xl-3xl text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal max-md:text-center">
+      By doing so, we give plastic waste a second life and turn it into something impactful.
+    </h3>
+    <span
+      class="col-span-6 col-end-13 row-span-1 row-end-10 pt-custom-2xl-3xl font-body text-body-large font-bold max-w-text-heading-medium text-deep-pine-charcoal max-md:text-center">
+      We have transformed thousands kg and millions pieces of plastic waste into meaningful products.
+    </span>
+    <div
+      class="order-1 col-span-5 col-end-6 row-span-2 row-end-11 px-custom-l-xl pt-custom-2xl-3xl max-md:order-1 max-md:px-custom-s-l">
+      <Image
+        class="object-cover object-center w-full aspect-auto rounded-2xl -rotate-3 shadow-tl-solid-green"
+        src={signatureProducts}
+        alt="plastic glass trashes"
+        layout="constrained"
+        format="webp"
+      />
+    </div>
+    <div
+      class="order-2 col-span-4 col-end-11 row-span-1 row-end-11 flex flex-col gap-custom-m max-md:order-2 max-md:items-center">
+      {allStats.map((s) => <StatCard stat={s} />)}
+    </div>
   </div>
   <div class="section-highlight bg-soft-sand">
     <div
