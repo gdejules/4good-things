@@ -152,7 +152,7 @@
 
   .aws-btn--whatsapp .aws-btn__content path,
   .aws-btn--instagram .aws-btn__content path,
-  .aws-btn--mail .aws-btn__content path,
+  .aws-btn--messenger .aws-btn__content path,
   .aws-btn--secondary .aws-btn__content path {
     fill: none;
   }

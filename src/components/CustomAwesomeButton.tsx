@@ -35,7 +35,7 @@ function getIconForType(iconType: string): ReactNode {
       return <Whatsapp />;
     case "instagram":
       return <Instagram />;
-    case "mail":
+    case "messenger":
       return <Mail />;
     default:
       return null;
