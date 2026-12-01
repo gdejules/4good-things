@@ -17,16 +17,29 @@ const clientLogos: LogoItem[] = [
 ];
 ---
 
-<section class="section pt-24 pb-32 bg-soft-sand">
+<section class="section py-custom-3xl bg-soft-sand">
   <h2
-    class="font-display text-heading-medium text-deep-pine-charcoal text-center mb-custom-xl-2xl">
+    class="font-display text-heading-medium text-muted-moss text-center mb-custom-m-l">
     Our past collaborations
   </h2>
-  <div style={{ height: "120px", position: "relative", overflow: "hidden" }}>
+  <div style={{ height: "240px", position: "relative", overflow: "hidden"}}>
     <LogoLoop
       logos={clientLogos}
       speed={130}
       direction="left"
+      logoHeight={100}
+      gap={60}
+      hoverSpeed={0}
+      scaleOnHover
+      fadeOut
+      fadeOutColor="#f4f1dc"
+      ariaLabel="Clients"
+      client:visible
+    />
+    <LogoLoop
+      logos={clientLogos}
+      speed={130}
+      direction="right"
       logoHeight={100}
       gap={60}
       hoverSpeed={0}
