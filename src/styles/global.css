@@ -51,12 +51,12 @@
   --color-hover-forest-shadow: oklch(1 0 0 / 12%);
   --color-hover-warm-alabaster: oklch(23.546% 0.03929 144.234 / 12%);
 
-  --shadow-solid-orange: 0px 10px 0px 0px #ea7601;
-  --shadow-solid-honey: 0px 10px 0px 0px #ff9c00;
-  --shadow-solid-green: 0px 10px 0px 0px #258225;
-  --shadow-tl-solid-orange: 10px 10px 0px 0px #ea7601;
-  --shadow-tl-solid-honey: 10px 10px 0px 0px #ff9c00;
-  --shadow-tl-solid-green: 10px 10px 0px 0px #258225;
+  --shadow-solid-orange: 0px 5px 0px 0px #ea7601;
+  --shadow-solid-honey: 0px 5px 0px 0px #ff9c00;
+  --shadow-solid-green: 0px 5px 0px 0px #258225;
+  --shadow-tl-solid-orange: 5px 5px 0px 0px #ea7601;
+  --shadow-tl-solid-honey: 5px 5px 0px 0px #ff9c00;
+  --shadow-tl-solid-green: 5px 5px 0px 0px #258225;
   --shadow-soft-tl-solid-soft-sand: 6px 6px 0px 0px
     oklch(95.489% 0.02774 100.303);
   --shadow-soft-tl-solid-muted-moss: 6px 6px 0px 0px

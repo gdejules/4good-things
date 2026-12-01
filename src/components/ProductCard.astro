@@ -20,9 +20,9 @@ import Image from "astro/components/Image.astro";
 
 <a
   href={`/products/${slug}`}
-  class="relative group min-w-0 h-auto col-span-3 flex flex-col gap-custom-2xs justify-start items-start bg-warm-alabaster rounded-2xl max-md:col-span-1 overflow-clip border-[lightgrey] border-2 cursor-pointer transition hover:scale-100 hover:-translate-y-2 hover:-translate-x-2 hover:shadow-tl-solid-honey duration-500 ease-cubic no-underline">
+  class="relative group min-w-0 h-auto col-span-3 flex flex-col gap-custom-2xs justify-start items-start bg-warm-alabaster rounded-2xl max-md:col-span-1 overflow-clip border-[lightgrey] border cursor-pointer transition hover:scale-100 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-tl-solid-honey hover:border-green hover:border-2 duration-500 ease-cubic no-underline">
   <p
-    class="absolute top-2 left-2 right-2 amount max-w-max truncate font-body text-body-small font-medium text-green bg-pure-white/32 backdrop-blur-md py-custom-3xs px-custom-s rounded-full group-hover:text-pure-white group-hover:bg-green">
+    class="absolute top-0 amount w-full truncate font-body text-body-small font-medium text-muted-moss bg-pure-white/32 backdrop-blur-md py-custom-2xs px-custom-s group-hover:text-pure-white group-hover:bg-green">
     {recycledWeight} of plastic waste recycled
   </p>
   <Image
@@ -37,11 +37,11 @@ import Image from "astro/components/Image.astro";
     {category}
   </p>
   <h3
-    class="name h-[3em] line-clamp-2 w-full font-body text-body-large font-bold text-deep-pine-charcoal tracking-wide max-sm:text-body-normal px-custom-xs overflow-hidden mb-custom-xs-s">
+    class="name h-[3em] line-clamp-2 w-full font-body text-body-large font-bold text-deep-pine-charcoal tracking-wide max-sm:text-body-normal px-custom-xs overflow-hidden mb-custom-xs-s group-hover:text-green">
     {name}
   </h3>
   <p
-    class="price font-body text-body-normal font-medium text-blue max-sm:text-body-small group-hover:text-pure-white group-hover:bg-blue self-end rounded-tl-2xl py-custom-3xs px-custom-s overflow-hidden text-ellipsis">
+    class="price font-body text-body-normal font-medium text-muted-moss max-sm:text-body-small self-end rounded-tl-2xl py-custom-xs px-custom-s overflow-hidden text-ellipsis">
     {formatPrice(price)}
   </p>
 </a>
