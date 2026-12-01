@@ -9,38 +9,38 @@ const source = "data" in project ? project.data : project;
 const slug =
   "slug" in project ? project.slug : project.id.replace(/\.(md|mdx)$/, "");
 
-const { client, type, recycledWeight, description, images = [] } = source;
+const { client, title, type, recycledWeight, description, images = [] } = source;
 const primaryImage = images[0];
 ---
 
 <div
-  class="group isolate relative py-custom-m px-custom-m rounded-2xl col-span-12 grid grid-cols-12 gap-x-custom-2xs max-md:flex max-md:flex-col max-md:gap-custom-s max-md:items-center max-md:p-0 hover:bg-soft-sand">
+  class="group isolate relative col-span-12 grid grid-cols-12 gap-x-custom-2xs max-md:flex max-md:flex-col max-md:gap-custom-s max-md:items-center max-md:p-0">
   <div class="col-span-6 col-end-7 flex flex-col gap-custom-2xs">
     <span
-      class="font-body font-medium text-body-small uppercase text-muted-moss"
-      >{type}</span
+      class="font-body font-medium text-body-normal uppercase text-muted-moss group-hover:text-deep-pine-charcoal"
+      >{client}</span
     >
     <h3 class="font-display font-extrabold text-heading-medium tracking-wide">
       <a
         href={`/projects/${slug}`}
         class="text-deep-pine-charcoal group-hover:text-green line-clamp-3"
-        ><span class="absolute inset-0 z-10"></span>4GoodThings with {client}</a
+        ><span class="absolute inset-0 z-10"></span>{title}</a
       >
     </h3>
     <p
-      class="font-body font-medium text-body-small max-w-max rounded-2xl text-pure-white px-custom-xs py-custom-2xs bg-green">
+      class="font-body font-medium text-body-small max-w-max rounded-full text-muted-moss border border-[lightgrey] px-custom-xs py-custom-2xs group-hover:bg-green group-hover:text-pure-white group-hover:border-green duration-500 ease-cubic">
       {recycledWeight} of plastic waste recycled
     </p>
     <p
-      class="font-body font-normal text-body-normal text-muted-moss line-clamp-2 my-custom-s">
+      class="font-body font-normal text-body-normal text-muted-moss line-clamp-2 my-custom-s group-hover:text-deep-pine-charcoal">
       {description}
     </p>
-    <div class="h-8 flex items-center gap-custom-3xs">
+    <div class="h-8 flex items-end">
       <span
-        class="font-body text-body-normal font-normal text-muted-moss tracking-wide group-hover:text-green max-md:text-green"
+        class="h-full font-body text-body-normal font-normal text-muted-moss tracking-wide group-hover:text-green group-hover:font-bold duration-500 ease-cubic max-md:text-green"
         >Read article</span
       >
-      <span class="invisible text-green group-hover:visible max-md:visible">
+      <span class="h-full invisible text-green group-hover:visible group-hover:scale-100 group-hover:translate-x-2 duration-500 ease-cubic max-md:visible">
         <svg
           class="w-6 h-6"
           aria-hidden="true"
@@ -62,7 +62,7 @@ const primaryImage = images[0];
   <div
     class="col-span-6 col-end-13 px-custom-m-l py-custom-l-xl max-md:px-custom-2xs-xl">
     <Image
-      class="object-cover object-center w-full aspect-auto rounded-2xl rotate-6 shadow-tl-solid-honey"
+      class="object-cover object-center w-full aspect-auto rounded-2xl group-hover:scale-100 group-hover:-translate-y-1 group-hover:-translate-x-1 group-hover:shadow-tl-solid-honey duration-500 ease-cubic"
       src={primaryImage.src}
       alt={primaryImage.alt}
       format="webp"
