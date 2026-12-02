@@ -1,11 +1,9 @@
 ---
 import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 
-import alohaTable from "./../assets/aloha-table1.jpeg";
-import prasmulSign from "./../assets/prasmul-signage.jpg";
-import prasmulBench from "./../assets/prasmul-bench.jpg";
+import alohaShreddedTrash from "./../assets/aloha-shredded-trash.jpg"
 
 import { getCollection } from "astro:content";
 import CollaborathingList from "../components/CollaborathingList.astro";
@@ -16,50 +14,28 @@ const allCollaborathings = await getCollection("projects", ({ data }) => {
 const allGeneralProjects = await getCollection("projects", ({ data }) => {
   return data.type === "General Project";
 });
+const optimizedHeaderBg = await getImage({
+  src: alohaShreddedTrash,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 ---
 
 <BaseLayout>
-  <section id="project-header" class="section bg-warm-alabaster">
-    <div class="wrapper grid-rows-1 auto-rows-auto py-custom-xl">
-      <div
-        class="col-span-6 col-end-7 flex flex-col justify-center items-start gap-custom-s">
-        <h1
-          class="text-heading-large max-w-text-heading-large text-deep-pine-charcoal">
-          Our Projects
-        </h1>
-        <p class="max-w-text-body-normal text-muted-moss">
-          We are actively collaborating with brands and instances to inspire
-          environmental and sustainable practices. Here are how we help our
-          collaborators in their circular economy journey.
-        </p>
-      </div>
-      <div
-        class="col-span-6 col-end-13 flex justify-center items-center px-custom-2xs-xl">
-        <div class="flex-1">
-          <Image
-            class="w-auto h-1/3 aspect-auto rotate-15 rounded-lg shadow-tl-solid-green"
-            src={prasmulBench}
-            priority
-            alt="A red stool made from recycled plastic sheet"
-          />
-        </div>
-        <div class="flex-1 z-1 -mx-custom-3xs">
-          <Image
-            class="w-full h-auto aspect-auto rounded-lg shadow-tl-solid-green"
-            src={alohaTable}
-            priority
-            alt="A red stool made from recycled plastic sheet"
-          />
-        </div>
-        <div class="flex-1">
-          <Image
-            class="w-auto h-1/3 aspect-auto -rotate-15 rounded-lg shadow-tl-solid-green"
-            src={prasmulSign}
-            priority
-            alt="A red stool made from recycled plastic sheet"
-          />
-        </div>
-      </div>
+  <section id="project-header" class="section bg-warm-alabaster"
+  style={`background-image: linear-gradient(
+  rgb(0 0 0 / 20%),
+  rgb(0 0 0 / 20%)
+), url('${optimizedHeaderBg.src}');
+background-size: cover;`}>
+    <div class="wrapper grid-rows-3 row-auto py-custom-xl">
+      <h1 class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
+        Our Projects
+      </h1>
+      <p class="col-span-6 col-end-13 row-span-1 row-end-4 text-body-normal max-w-text-body-normal text-pure-white">
+        We actively collaborating with brands and institutions to inspire environmental and sustainable practices. Our projects also can be tailored based on your needs to bring more impacts for your initiatives or businesses.
+      </p>
     </div>
   </section>
   <section id="collaborathings" class="section bg-forest-shadow">
