@@ -9,9 +9,6 @@ import {
 } from "../components/CustomAwesomeButton";
 
 import multiStool from "../assets/3in1-stool.jpg"
-import signatureStool from "./../assets/signature-stool-1.jpeg";
-import padelKeyChain from "./../assets/padel-keychain-1.jpeg";
-import table from "./../assets/table-1.jpeg";
 import justStool from "./../assets/just-stool.jpeg";
 
 import { getCollection } from "astro:content";
@@ -45,10 +42,10 @@ const downloadButton = {
 
 <BaseLayout>
   <section id="project-header" class="section"
-  style={`background-image: url('${optimizeHeaderImage.src}');
-background-size: cover;
-background-repeat: no-repeat;
-background-position: center;`}>
+    style={`background-image: url('${optimizeHeaderImage.src}');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;`}>
     <div class="bg-linear-to-b from-warm-alabaster via-transparent to-forest-shadow">
       <div class="wrapper grid-rows-3 row-auto py-custom-xl">
         <h1 class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
@@ -65,49 +62,6 @@ background-position: center;`}>
             size={downloadButton.size}>
             {downloadButton.children}
           </DownloadButton>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="product-header" class="section bg-warm-alabaster">
-    <div class="wrapper pt-custom-xl pb-custom-2xl">
-      <div
-        class="col-span-6 col-end-7 flex flex-col justify-center items-start gap-custom-s">
-        <h1
-          class="text-heading-large max-w-text-heading-large text-deep-pine-charcoal">
-          Good Things
-        </h1>
-        <p class="max-w-text-body-normal text-muted-moss">
-          Our products are produced and designed efficiently, with less waste,
-          and easy to assemble, guided by principle that it should be useful and
-          meaningful.
-        </p>
-      </div>
-      <div
-        class="col-span-6 col-end-13 flex justify-center items-center px-custom-2xs-xl">
-        <div class="flex-1">
-          <Image
-            class="w-auto h-1/3 aspect-auto rotate-15 rounded-lg shadow-tl-solid-green"
-            src={table}
-            priority
-            alt="A red stool made from recycled plastic sheet"
-          />
-        </div>
-        <div class="flex-1 z-1 -mx-custom-3xs">
-          <Image
-            class="w-auto h-3/4 aspect-auto rounded-lg shadow-tl-solid-green"
-            src={signatureStool}
-            priority
-            alt="A red stool made from recycled plastic sheet"
-          />
-        </div>
-        <div class="flex-1">
-          <Image
-            class="w-auto h-1/3 aspect-auto -rotate-15 rounded-lg shadow-tl-solid-green"
-            src={padelKeyChain}
-            priority
-            alt="A red stool made from recycled plastic sheet"
-          />
         </div>
       </div>
     </div>
