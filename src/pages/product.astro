@@ -2,11 +2,13 @@
 import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import {
   PrimaryButton,
   DownloadButton,
 } from "../components/CustomAwesomeButton";
 
+import multiStool from "../assets/3in1-stool.jpg"
 import signatureStool from "./../assets/signature-stool-1.jpeg";
 import padelKeyChain from "./../assets/padel-keychain-1.jpeg";
 import table from "./../assets/table-1.jpeg";
@@ -17,6 +19,12 @@ import ProductCard from "../components/ProductCard.astro";
 const allProducts = await getCollection("products");
 import ColorCard from "../components/ColorCard.astro";
 const allColors = await getCollection("colors");
+const optimizeHeaderImage = await getImage({
+  src: multiStool,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 
 const marketplaceButton = {
   children: "See marketplace",
@@ -36,6 +44,31 @@ const downloadButton = {
 ---
 
 <BaseLayout>
+  <section id="project-header" class="section"
+  style={`background-image: url('${optimizeHeaderImage.src}');
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;`}>
+    <div class="bg-linear-to-b from-warm-alabaster via-transparent to-forest-shadow">
+      <div class="wrapper grid-rows-3 row-auto py-custom-xl">
+        <h1 class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
+          Our Products
+        </h1>
+        <div class="col-span-6 col-end-13 row-span-1 row-end-4 flex flex-col items-end gap-custom-s">
+          <p class="text-body-normal max-w-text-body-normal text-pure-white">
+            Our products are designed and produced efficiently, with less waste, and easy to assemble, guided by principle that it should be useful and meaningful. Explore our products below or download our latest catalog.
+          </p>
+          <DownloadButton
+            client:load
+            href={downloadButton.href}
+            active={downloadButton.active}
+            size={downloadButton.size}>
+            {downloadButton.children}
+          </DownloadButton>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="product-header" class="section bg-warm-alabaster">
     <div class="wrapper pt-custom-xl pb-custom-2xl">
       <div
