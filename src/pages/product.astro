@@ -8,8 +8,9 @@ import {
   DownloadButton,
 } from "../components/CustomAwesomeButton";
 
-import multiStool from "../assets/3in1-stool.jpg"
+import multiStool from "../assets/product-page/3in1-stool.jpg"
 import justStool from "./../assets/just-stool.jpeg";
+import lowTable from "../assets/product-page/low-table.jpg"
 
 import { getCollection } from "astro:content";
 import ProductCard from "../components/ProductCard.astro";
@@ -24,14 +25,14 @@ const optimizeHeaderImage = await getImage({
 });
 
 const marketplaceButton = {
-  children: "See marketplace",
+  children: "Visit site",
   href: "https://shopee.co.id/",
-  className: "product-detail",
+  className: "marketplace-site",
   size: "large",
   active: false,
 };
 const downloadButton = {
-  children: "Catalogue",
+  children: "Download Catalogue",
   href: "/downloads/REV-1 Catalogue 4GoodThings.pdf",
   download: "Product Catalogue",
   className: "download",
@@ -66,9 +67,9 @@ const downloadButton = {
       </div>
     </div>
   </section>
-  <section id="product-list" class="section bg-soft-sand">
+  <section id="product-list" class="section py-custom-3xl bg-soft-sand">
     <div
-      class="max-w-6xl mx-auto py-custom-l-xl flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
+      class="max-w-6xl mx-auto flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
       <h2
         class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
         Product Collections
@@ -79,28 +80,34 @@ const downloadButton = {
       </div>
     </div>
   </section>
-  <section id="marketplace-banner" class="section bg-soft-sand py-custom-2xl">
+  <section id="marketplace-banner" class="section ">
     <div
-      class="max-w-6xl mx-auto flex items-center rounded-2xl bg-cream overflow-clip max-lg:flex-col max-lg:gap-custom-m max-md:mx-6 max-xl:mx-10">
-      <div class="shrink-0">
+      class="relative max-w-6xl h-auto aspect-video mx-auto my-custom-3xl flex justify-center items-center rounded-2xl overflow-hidden shadow-tl-solid-green">
+      <div class="w-full h-full overflow-clip flex">
         <Image
-          class="h-120 w-auto max-sm:w-full max-sm:h-full max-sm:bg-cover"
+          class="w-1/2 h-full object-cover"
           src={justStool}
           alt="signature stool with white and blue color"
         />
+        <Image
+        class="w-1/2 h-full object-cover"
+        src={lowTable}
+        alt="a red low square table"
+        />
       </div>
       <div
-        class="flex-1 py-custom-l-xl px-custom-2xl-3xl flex flex-col gap-custom-m max-md:items-center">
-        <h2
-          class="text-heading-medium max-w-text-heading-medium text-green max-lg:text-center">
-          Interested to see our full product lineup?
-        </h2>
-        <span
-          class="font-body text-body-large font-normal text-deep-pine-charcoal max-lg:text-center"
-          >Go to our marketplace or download our catalogue for full product
-          lineup</span
-        >
-        <div class="flex gap-custom-s max-md:flex-col">
+        class="z-10 absolute bottom-0 w-full max-h-min flex-1 py-custom-s-m px-custom-l-xl flex gap-custom-m items-center bg-forest-shadow">
+        <div class="flex-1 flex flex-col gap-custom-s">
+          <h2
+            class="text-heading-large max-w-text-heading-large text-pure-white">
+            we are shipping worlwide
+          </h2>
+          <span
+            class="font-body text-body-normal max-w-text-body-normal font-normal text-cream"
+            >Visit our marketplace site for purchase outside of Indonesia.</span
+          >
+        </div>
+        <div class="shrink-0">
           <PrimaryButton
             client:load
             href={marketplaceButton.href}
@@ -108,27 +115,19 @@ const downloadButton = {
             size={marketplaceButton.size}>
             {marketplaceButton.children}
           </PrimaryButton>
-          <DownloadButton
-            client:load
-            href={downloadButton.href}
-            active={downloadButton.active}
-            size={downloadButton.size}>
-            {downloadButton.children}
-          </DownloadButton>
         </div>
       </div>
     </div>
   </section>
-  <section id="product-colors" class="section bg-warm-alabaster">
-    <div class="wrapper grid-rows-1 auto-rows-auto py-custom-xl">
+  <section id="product-colors" class="section py-custom-3xl bg-soft-sand">
+    <div class="wrapper grid-rows-1 auto-rows-auto">
       <div class="col-span-12 row-end-2 flex flex-col gap-custom-xs-s">
         <h2
           class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
           Good Sheets Colors
         </h2>
         <p class="max-w-text-body-normal text-muted-moss">
-          Good Sheet is how we called our recycled plastic sheets. Available in
-          various colors. Browse the options below to find your favorite ones!
+          Good Sheet is how we called our recycled plastic sheets. Browse all the available colors below for your custom products!
         </p>
       </div>
       <div
