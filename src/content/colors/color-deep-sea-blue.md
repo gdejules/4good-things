@@ -1,7 +1,7 @@
 ---
 name: Deep Sea Blue
 textureImage:
-  src: "./../../assets/deep-sea-blue.jpeg"
+  src: ../../assets/pattern-colors/deep-sea-blue.png
   alt: recycled-plastic sheet sample with light blue color
 available: true
 ---

@@ -1,7 +1,7 @@
 ---
 name: Obsidian Black
 textureImage:
-  src: "./../../assets/obsidian-black.jpeg"
+  src: ../../assets/pattern-colors/obsidian-black.png
   alt: recycled-plastic sheet sample with black color
 available: true
 ---
