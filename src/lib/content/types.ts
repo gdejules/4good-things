@@ -5,6 +5,11 @@ export interface ImageAsset {
   alt: string;
 }
 
+export interface ProductColorVariant {
+  colorId: string;
+  images: ImageAsset[];
+}
+
 export interface Product {
   slug: string;
   name: string;
@@ -19,6 +24,7 @@ export interface Product {
   volume: string;
   thickness: string;
   images: ImageAsset[];
+  colorVariants?: ProductColorVariant[];
   featured: boolean;
 }
 

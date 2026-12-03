@@ -24,6 +24,21 @@ const products = defineCollection({
           alt: z.string(),
         }),
       ),
+      colorVariants: z
+        .array(
+          z.object({
+            colorId: z.string(),
+            images: z
+              .array(
+                z.object({
+                  src: image(),
+                  alt: z.string(),
+                }),
+              )
+              .min(1),
+          }),
+        )
+        .optional(),
       featured: z.boolean().default(false),
       order: z.number().int().nonnegative(),
     }),

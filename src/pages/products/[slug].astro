@@ -1,6 +1,7 @@
 ---
 import "../../styles/global.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 import { formatPrice, getProducts, getRelated } from "../../data/product.ts";
 import { Image } from "astro:assets";
 import {
@@ -11,13 +12,32 @@ import ProductCard from "../../components/ProductCard.astro";
 
 export async function getStaticPaths() {
   const products = await getProducts();
+  const colors = await getCollection("colors");
+  const colorsById = new Map(colors.map((color) => [color.id, color]));
+
   return products.map((product) => ({
     params: { slug: product.slug },
-    props: { product, related: getRelated(products, product.slug) },
+    props: {
+      product,
+      related: getRelated(products, product.slug),
+      colorVariants: (product.colorVariants ?? []).map((variant) => {
+        const color = colorsById.get(variant.colorId);
+        if (!color) {
+          throw new Error(
+            `Unknown color "${variant.colorId}" on product "${product.slug}".`,
+          );
+        }
+
+        return { ...variant, color };
+      }),
+    },
   }));
 }
 
-const { product, related } = Astro.props;
+const { product, related, colorVariants } = Astro.props;
+const galleryVariants = colorVariants.length
+  ? colorVariants
+  : [{ images: product.images, color: null }];
 const dimensionKeys = [
   "height",
   "length",
@@ -81,48 +101,92 @@ const allProductsButton = {
       <div
         class="col-span-6 flex flex-col gap-custom-s max-md:col-span-1"
         data-product-gallery>
-        <div
-          class="relative aspect-square overflow-hidden rounded-lg bg-soft-sand">
-          {
-            product.images.map((image, index) => (
+        {
+          colorVariants.length > 0 && (
+            <div class="flex flex-col gap-custom-xs">
+              <p class="font-body text-body-normal text-deep-pine-charcoal">
+                Color: <span data-selected-color>
+                  {colorVariants[0].color.data.name}
+                </span>
+              </p>
               <div
-                class:list={["absolute inset-0", index !== 0 && "hidden"]}
-                data-gallery-panel={index}>
-                <Image
-                  src={image.src}
-                  alt={`${image.alt} — view ${index + 1}`}
-                  width={1440}
-                  height={1440}
-                  format="webp"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  class="h-full w-full object-cover"
-                />
+                class="flex flex-wrap gap-custom-s"
+                role="group"
+                aria-label="Select product color">
+                {colorVariants.map((variant, index) => (
+                  <button
+                    type="button"
+                    class="h-10 w-10 overflow-hidden rounded-full border-2 border-transparent ring-2 transition-all"
+                    class:ring-ink={index === 0}
+                    class:ring-line={index !== 0}
+                    data-color-variant={index}
+                    data-color-name={variant.color.data.name}
+                    aria-label={`Select ${variant.color.data.name}`}
+                    aria-pressed={index === 0 ? "true" : "false"}>
+                    <Image
+                      src={variant.color.data.textureImage.src}
+                      alt=""
+                      width={80}
+                      height={80}
+                      format="webp"
+                      class="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
               </div>
-            ))
-          }
-        </div>
-        <div class="grid grid-cols-3 gap-custom-m">
-          {
-            product.images.map((image, index) => (
-              <button
-                type="button"
-                class:list="aspect-square overflow-hidden bg-soft-sand transition-all"
-                data-gallery-thumb={index}
-                aria-label={`Show view ${index + 1}`}
-                aria-pressed={index === 0 ? "true" : "false"}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={360}
-                  height={360}
-                  format="webp"
-                  loading="lazy"
-                  class="h-full w-full object-cover rounded-md cursor-pointer"
-                />
-              </button>
-            ))
-          }
-        </div>
+            </div>
+          )
+        }
+        {
+          galleryVariants.map((variant, variantIndex) => (
+            <div
+              class:list={[
+                "flex flex-col gap-custom-s",
+                variantIndex !== 0 && "hidden",
+              ]}
+              data-gallery-variant={variantIndex}>
+              <div class="relative aspect-square overflow-hidden rounded-lg bg-soft-sand">
+                {variant.images.map((image, index) => (
+                  <div
+                    class:list={["absolute inset-0", index !== 0 && "hidden"]}
+                    data-gallery-panel={index}>
+                    <Image
+                      src={image.src}
+                      alt={`${image.alt} — view ${index + 1}`}
+                      width={1440}
+                      height={1440}
+                      format="webp"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div class="grid grid-cols-3 gap-custom-m">
+                {variant.images.map((image, index) => (
+                  <button
+                    type="button"
+                    class="aspect-square overflow-hidden bg-soft-sand transition-all ring-2"
+                    class:ring-ink={index === 0}
+                    class:ring-line={index !== 0}
+                    data-gallery-thumb={index}
+                    aria-label={`Show view ${index + 1}`}
+                    aria-pressed={index === 0 ? "true" : "false"}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      width={360}
+                      height={360}
+                      format="webp"
+                      loading="lazy"
+                      class="h-full w-full object-cover rounded-md cursor-pointer"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        }
       </div>
 
       <div
@@ -245,33 +309,90 @@ const allProductsButton = {
 
   <script is:inline>
     document.addEventListener("astro:page-load", () => {
-      const gallery = document.querySelector("[data-product-gallery]");
-      if (gallery) {
-        const panels = Array.from(
-          gallery.querySelectorAll("[data-gallery-panel]"),
-        );
-        const thumbs = Array.from(
-          gallery.querySelectorAll("[data-gallery-thumb]"),
-        );
+      const galleries = document.querySelectorAll("[data-product-gallery]");
 
-        thumbs.forEach((thumb) => {
-          thumb.addEventListener("click", () => {
-            const active = thumb.dataset.galleryThumb;
-            panels.forEach((panel) =>
-              panel.classList.toggle(
+      galleries.forEach((gallery) => {
+        const variants = Array.from(
+          gallery.querySelectorAll("[data-gallery-variant]"),
+        );
+        const colorButtons = Array.from(
+          gallery.querySelectorAll("[data-color-variant]"),
+        );
+        const selectedColor = gallery.querySelector("[data-selected-color]");
+
+        const showImage = (variant, activeImage) => {
+          const panels = Array.from(
+            variant.querySelectorAll("[data-gallery-panel]"),
+          );
+          const thumbs = Array.from(
+            variant.querySelectorAll("[data-gallery-thumb]"),
+          );
+
+          panels.forEach((panel) =>
+            panel.classList.toggle(
+              "hidden",
+              panel.dataset.galleryPanel !== activeImage,
+            ),
+          );
+          thumbs.forEach((thumb) => {
+            const selected = thumb.dataset.galleryThumb === activeImage;
+            thumb.classList.toggle("ring-ink", selected);
+            thumb.classList.toggle("ring-line", !selected);
+            thumb.setAttribute("aria-pressed", selected ? "true" : "false");
+          });
+        };
+
+        variants.forEach((variant) => {
+          variant
+            .querySelectorAll("[data-gallery-thumb]")
+            .forEach((thumb) => {
+              thumb.addEventListener("click", () => {
+                showImage(variant, thumb.dataset.galleryThumb);
+              });
+            });
+        });
+
+        colorButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const activeVariant = button.dataset.colorVariant;
+            variants.forEach((variant) =>
+              variant.classList.toggle(
                 "hidden",
-                panel.dataset.galleryPanel !== active,
+                variant.dataset.galleryVariant !== activeVariant,
               ),
             );
-            thumbs.forEach((button) => {
-              const selected = button.dataset.galleryThumb === active;
-              button.classList.toggle("ring-ink", selected);
-              button.classList.toggle("ring-line", !selected);
-              button.setAttribute("aria-pressed", selected ? "true" : "false");
+            colorButtons.forEach((colorButton) => {
+              const selected =
+                colorButton.dataset.colorVariant === activeVariant;
+              colorButton.classList.toggle("ring-ink", selected);
+              colorButton.classList.toggle("ring-line", !selected);
+              colorButton.setAttribute(
+                "aria-pressed",
+                selected ? "true" : "false",
+              );
             });
+
+            const activeGroup = variants.find(
+              (variant) => variant.dataset.galleryVariant === activeVariant,
+            );
+            const firstThumb =
+              activeGroup?.querySelector("[data-gallery-thumb]");
+            if (activeGroup && firstThumb) {
+              showImage(activeGroup, firstThumb.dataset.galleryThumb);
+            }
+            if (selectedColor) {
+              selectedColor.textContent = button.dataset.colorName;
+            }
           });
         });
-      }
+
+        variants.forEach((variant) => {
+          const firstThumb = variant.querySelector("[data-gallery-thumb]");
+          if (firstThumb) {
+            showImage(variant, firstThumb.dataset.galleryThumb);
+          }
+        });
+      });
     });
   </script>
 </BaseLayout>
