@@ -11,8 +11,15 @@ const { product } = Astro.props;
 const source = "data" in product ? product.data : product;
 const slug =
   "slug" in product ? product.slug : product.id.replace(/\.(md|mdx)$/, "");
-const { name, category, recycledWeight, price, images = [] } = source;
-const primaryImage = images[0];
+const {
+  name,
+  category,
+  recycledWeight,
+  price,
+  images,
+  colorVariants = [],
+} = source;
+const primaryImage = colorVariants[0]?.images[0] ?? images[0];
 
 import { formatPrice } from "../data/product.ts";
 import Image from "astro/components/Image.astro";
