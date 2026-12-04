@@ -13,6 +13,15 @@ images:
     alt: a green-colored hex coaster
   - src: "./../../assets/hex-coaster-3.jpeg"
     alt: four mixed-colored hex coaster
+colorVariants:
+  - colorId: color-fit-red
+    images:
+      - src: "../../assets/hex-coaster/hex-coaster-red-front.jpg"
+        alt: Hex coaster in fit red, front view
+      - src: "../../assets/hex-coaster/hex-coaster-red-top.jpg"
+        alt: Hex coaster in fit red, top view
+      - src: "../../assets/hex-coaster/hex-coaster-red-cafe.jpg"
+        alt: Hex coaster in fit red in cafe
 featured: true
 order: 3
 ---
