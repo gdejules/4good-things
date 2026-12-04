@@ -27,6 +27,7 @@ import Image from "astro/components/Image.astro";
 
 <a
   href={`/products/${slug}`}
+  data-category={category.toLowerCase()}
   class="relative group min-w-0 h-auto col-span-3 flex flex-col gap-custom-2xs justify-start items-start bg-warm-alabaster rounded-2xl max-md:col-span-1 overflow-clip border-[lightgrey] border cursor-pointer transition hover:scale-100 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-tl-solid-honey hover:border-green hover:border-2 duration-500 ease-cubic no-underline">
   <p
     class="absolute top-0 amount w-full truncate font-body text-body-small font-medium text-muted-moss bg-pure-white/32 backdrop-blur-md py-custom-2xs px-custom-s group-hover:text-pure-white group-hover:bg-green">

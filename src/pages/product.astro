@@ -70,10 +70,35 @@ const downloadButton = {
   <section id="product-list" class="section py-custom-3xl bg-soft-sand">
     <div
       class="max-w-6xl mx-auto flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
-      <h2
-        class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
-        Product Collections
-      </h2>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-custom-s">
+        <h2
+          class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
+          Product Collections
+        </h2>
+        <div class="flex flex-wrap items-center gap-custom-2xs">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-medium transition-all duration-300 cursor-pointer border bg-forest-shadow text-pure-white border-forest-shadow shadow-sm">
+            All Categories
+          </button>
+          <button
+            type="button"
+            data-filter="smaller things"
+            aria-pressed="false"
+            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-medium transition-all duration-300 cursor-pointer border bg-warm-alabaster text-deep-pine-charcoal border-muted-moss/30 hover:bg-forest-shadow/10">
+            Smaller Things
+          </button>
+          <button
+            type="button"
+            data-filter="larger things"
+            aria-pressed="false"
+            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-medium transition-all duration-300 cursor-pointer border bg-warm-alabaster text-deep-pine-charcoal border-muted-moss/30 hover:bg-forest-shadow/10">
+            Larger Things
+          </button>
+        </div>
+      </div>
       <div
         class="grid grid-cols-12 auto-rows-auto gap-x-custom-s gap-y-custom-xl max-md:grid-cols-2 max-md:gap-y-custom-m-l">
         {allProducts.map((p) => <ProductCard product={p} />)}
@@ -137,3 +162,53 @@ const downloadButton = {
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function setupCategoryFilter() {
+    const chips = document.querySelectorAll<HTMLButtonElement>(".filter-chip");
+    const cards = document.querySelectorAll<HTMLElement>("[data-category]");
+
+    const activeClasses = [
+      "bg-forest-shadow",
+      "text-pure-white",
+      "border-forest-shadow",
+      "shadow-sm",
+    ];
+    const inactiveClasses = [
+      "bg-warm-alabaster",
+      "text-deep-pine-charcoal",
+      "border-muted-moss/30",
+      "hover:bg-forest-shadow/10",
+    ];
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const selectedFilter = chip.getAttribute("data-filter");
+
+        // 1. Reset all chips to inactive state and highlight clicked chip
+        chips.forEach((c) => {
+          c.classList.remove(...activeClasses);
+          c.classList.add(...inactiveClasses);
+          c.setAttribute("aria-pressed", "false");
+        });
+
+        chip.classList.remove(...inactiveClasses);
+        chip.classList.add(...activeClasses);
+        chip.setAttribute("aria-pressed", "true");
+
+        // 2. Filter product cards visibility
+        cards.forEach((card) => {
+          const cardCategory = card.getAttribute("data-category");
+          if (selectedFilter === "all" || cardCategory === selectedFilter) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", setupCategoryFilter);
+  document.addEventListener("astro:page-load", setupCategoryFilter);
+</script>
