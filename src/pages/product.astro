@@ -32,7 +32,7 @@ const marketplaceButton = {
   active: false,
 };
 const downloadButton = {
-  children: "Download Catalogue",
+  children: "Catalog",
   href: "/downloads/REV-1 Catalogue 4GoodThings.pdf",
   download: "Product Catalogue",
   className: "download",
@@ -105,10 +105,10 @@ const downloadButton = {
       </div>
     </div>
   </section>
-  <section id="marketplace-banner" class="section ">
+  <section id="marketplace-banner" class="section">
     <div
-      class="relative max-w-6xl h-auto aspect-video mx-auto my-custom-3xl flex justify-center items-center rounded-2xl overflow-hidden shadow-tl-solid-green">
-      <div class="w-full h-full overflow-clip flex">
+      class="relative max-w-4xl aspect-video mx-auto my-custom-3xl flex flex-col justify-center items-center rounded-2xl overflow-clip shadow-tl-solid-green max-md:mx-6 max-xl:mx-10">
+      <div class="w-full h-auto aspect-video overflow-clip flex-none flex">
         <Image
           class="w-1/2 h-full object-cover"
           src={justStool}
@@ -121,26 +121,24 @@ const downloadButton = {
         />
       </div>
       <div
-        class="z-10 absolute bottom-0 w-full max-h-min flex-1 py-custom-s-m px-custom-l-xl flex gap-custom-m items-center bg-forest-shadow">
+        class="w-full max-h-min shrink-0 py-custom-s-m px-custom-l-xl flex gap-custom-m items-center bg-forest-shadow max-md:flex-col">
         <div class="flex-1 flex flex-col gap-custom-s">
           <h2
-            class="text-heading-large max-w-text-heading-large text-pure-white">
+            class="text-heading-medium max-w-text-heading-large text-pure-white max-md:text-center">
             we are shipping worlwide
           </h2>
           <span
-            class="font-body text-body-normal max-w-text-body-normal font-normal text-cream"
+            class="font-body text-body-normal max-w-text-body-normal font-normal text-cream max-md:text-center"
             >Visit our marketplace site for purchase outside of Indonesia.</span
           >
         </div>
-        <div class="shrink-0">
-          <PrimaryButton
-            client:load
-            href={marketplaceButton.href}
-            active={marketplaceButton.active}
-            size={marketplaceButton.size}>
-            {marketplaceButton.children}
-          </PrimaryButton>
-        </div>
+        <PrimaryButton
+          client:load
+          href={marketplaceButton.href}
+          active={marketplaceButton.active}
+          size={marketplaceButton.size}>
+          {marketplaceButton.children}
+        </PrimaryButton>
       </div>
     </div>
   </section>
