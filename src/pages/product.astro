@@ -70,7 +70,7 @@ const downloadButton = {
   <section id="product-list" class="section py-custom-3xl bg-soft-sand">
     <div
       class="max-w-6xl mx-auto flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-custom-s">
+      <div class="flex flex-col justify-between gap-custom-s">
         <h2
           class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
           Product Collections
@@ -80,21 +80,21 @@ const downloadButton = {
             type="button"
             data-filter="all"
             aria-pressed="true"
-            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-medium transition-all duration-300 cursor-pointer border bg-forest-shadow text-pure-white border-forest-shadow shadow-sm">
+            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-body font-medium uppercase tracking-wider transition-all duration-300 cursor-pointer border bg-green text-pure-white border-green shadow-sm">
             All Categories
           </button>
           <button
             type="button"
             data-filter="smaller things"
             aria-pressed="false"
-            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-medium transition-all duration-300 cursor-pointer border bg-warm-alabaster text-deep-pine-charcoal border-muted-moss/30 hover:bg-forest-shadow/10">
+            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-body font-medium uppercase tracking-wider transition-all duration-300 cursor-pointer border bg-transparent text-deep-pine-charcoal border-muted-moss/30 hover:bg-forest-shadow/10">
             Smaller Things
           </button>
           <button
             type="button"
             data-filter="larger things"
             aria-pressed="false"
-            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-medium transition-all duration-300 cursor-pointer border bg-warm-alabaster text-deep-pine-charcoal border-muted-moss/30 hover:bg-forest-shadow/10">
+            class="filter-chip rounded-full px-custom-s py-custom-2xs text-body-small font-body font-medium uppercase tracking-wider transition-all duration-300 cursor-pointer border bg-transparent text-deep-pine-charcoal border-muted-moss/30 hover:bg-forest-shadow/10">
             Larger Things
           </button>
         </div>
@@ -169,14 +169,14 @@ const downloadButton = {
     const cards = document.querySelectorAll<HTMLElement>("[data-category]");
 
     const activeClasses = [
-      "bg-forest-shadow",
+      "bg-green",
       "text-pure-white",
-      "border-forest-shadow",
+      "border-green",
       "shadow-sm",
     ];
     const inactiveClasses = [
-      "bg-warm-alabaster",
-      "text-deep-pine-charcoal",
+      "bg-transparent",
+      "text-muted-moss",
       "border-muted-moss/30",
       "hover:bg-forest-shadow/10",
     ];
