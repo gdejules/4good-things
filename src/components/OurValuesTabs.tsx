@@ -37,14 +37,14 @@ export default function OurValues({
 
   const tabs: Array<{ key: TabKey; label: string }> = [
     { key: "crafted", label: "crafted" },
-    { key: "pillars", label: "4 sustainability pillars" },
+    { key: "pillars", label: "4" },
     { key: "purpose", label: "purpose" },
   ];
 
   return (
     <div className="col-span-12 flex flex-col gap-custom-m-l items-center">
       <div
-        className="flex gap-custom-s max-md:flex-col"
+        className="flex gap-custom-s"
         role="tablist"
         aria-label="Our values tabs">
         {tabs.map(({ key, label }) => {
@@ -57,10 +57,10 @@ export default function OurValues({
               aria-selected={isSelected}
               onClick={() => setActiveTab(key)}
               className={[
-                "cursor-pointer py-custom-xs px-custom-s border-2 rounded-2xl font-display text-heading-medium transition-all duration-200",
+                "cursor-pointer py-custom-xs px-custom-s border-2 rounded-2xl font-display text-heading-small transition-all duration-200",
                 isSelected
                   ? `${tabStyles[key]} shadow-sm`
-                  : "border-gray-300 bg-transparent text-muted-moss hover:bg-cream",
+                  : "border-gray-300 bg-transparent text-muted-moss hover:bg-forest-shadow/10",
               ].join(" ")}>
               {label}
             </button>
@@ -70,42 +70,38 @@ export default function OurValues({
 
       <div className="py-custom-s-m w-full">
         {activeTab === "crafted" && (
-          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:flex max-md:flex-col">
-            <div className="col-span-5 col-end-6 row-span-2 row-end-3 font-body font-normal text-body-large max-w-text-body-large text-deep-pine-charcoal">
-              Our process begins with thoughtful product design, guided by the
-              principles of rethink, reduce, reuse, repurpose, and recycle. By
-              holding on to these values into every stage of the developments,
-              we strive to minimize waste and develop products that are
-              efficient, purposeful, and built to deliver long-term value.
+          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:flex max-md:flex-col max-md:items-center">
+            <div className="col-span-6 col-end-10 row-span-1 row-end-2 font-body font-bold text-body-normal max-w-text-body-normal text-center text-deep-pine-charcoal">
+              Every product is developed with thoughtful design, efficient process to minimize waste, and long-term value in mind.
             </div>
-            <div className="col-span-7 col-end-13 row-end-2 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-7 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
               <img
                 src={craftedOne.src}
                 alt={craftedOne.alt}
                 className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
-                <span className="font-body font-bold text-body-large text-deep-pine-charcoal">
-                  "One-way in, one-way out"
+                <span className="font-body font-bold text-body-large text-green">
+                  One-way in, one-way out
                 </span>
-                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-deep-pine-charcoal">
+                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-muted-moss">
                   Every piece of plastic waste that enters our workshop must
                   leave as a useful and impactful products aligned with our
                   roots in circularity and sustainability.
                 </span>
               </div>
             </div>
-            <div className="col-span-7 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
               <img
                 src={craftedTwo.src}
                 alt={craftedTwo.alt}
                 className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
-                <span className="font-body font-bold text-body-large text-deep-pine-charcoal">
+                <span className="font-body font-bold text-body-large text-green">
                   Efficient in-house process
                 </span>
-                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-deep-pine-charcoal">
+                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-muted-moss">
                   Our product design and essential goods are created
                   efficiently, less waste, and easy to assemble. Because from
                   one product, it can be reused, repaired, and recycled — this
@@ -117,17 +113,20 @@ export default function OurValues({
         )}
 
         {activeTab === "pillars" && (
-          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:grid-cols-2">
+          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-sm:grid-cols-2">
+            <div className="col-span-6 col-end-10 row-span-1 row-end-2 font-body font-bold text-body-normal max-w-text-body-normal text-center text-deep-pine-charcoal max-md:col-span-12 max-sm:col-span-2 max-sm:row-end-2">
+              Our missions are based on these four sustainability pillars.
+            </div>
             {sdg.map(({ image, content }) => (
               <div
                 key={image.src}
-                className="col-span-3 flex flex-col gap-custom-s max-md:col-span-1">
+                className="col-span-3 row-span-1 row-end-3 flex flex-col gap-custom-s max-sm:col-span-1 max-sm:row-span-1">
                 <img
-                  className="w-full aspect-square object-cover object-center rounded-xl"
+                  className="max-w-fit aspect-square object-cover object-center rounded-xl mx-custom-s"
                   src={image.src}
                   alt={image.alt}
                 />
-                <span className="font-body font-normal text-body-large text-deep-pine-charcoal">
+                <span className="font-body font-normal text-body-small max-w-text-body-small text-deep-pine-charcoal">
                   {content}
                 </span>
               </div>
@@ -136,40 +135,38 @@ export default function OurValues({
         )}
 
         {activeTab === "purpose" && (
-          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:flex max-md:flex-col">
-            <div className="col-span-4 col-end-5 row-span-2 row-end-3 font-body font-normal text-body-large max-w-text-body-large text-deep-pine-charcoal">
-              Every products crafted, contribute small impact towards the
-              problem we have stated.
+          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:flex max-md:flex-col max-md:items-center">
+            <div className="col-span-6 col-end-10 row-span-1 row-end-2 font-body font-bold text-body-normal max-w-text-body-normal text-center text-deep-pine-charcoal">
+              Every product is contributing small impact towards the problem we have stated.
             </div>
-
-            <div className="col-span-7 col-end-13 row-end-2 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-7 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
               <img
                 src={purposeOne.src}
                 alt={purposeOne.alt}
                 className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
-                <span className="font-body font-bold text-body-large text-deep-pine-charcoal">
+                <span className="font-body font-bold text-body-large text-green">
                   Functional and emotionally valuable
                 </span>
-                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-deep-pine-charcoal">
+                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-muted-moss">
                   Each product is designed to be functional, durable, and
                   emotionally valuable. There's no perfection in every products
                   but there's a story behind every product we craft.
                 </span>
               </div>
             </div>
-            <div className="col-span-7 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
               <img
                 src={purposeTwo.src}
                 alt={purposeTwo.alt}
                 className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
-                <span className="font-body font-bold text-body-large text-deep-pine-charcoal">
+                <span className="font-body font-bold text-body-large text-green">
                   Transparency for impact and awareness
                 </span>
-                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-deep-pine-charcoal">
+                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-muted-moss">
                   Transparency is part of our process. We share our journey to
                   create environmental impact and raise awareness, in order to
                   establish collective responsibility among social & community.
