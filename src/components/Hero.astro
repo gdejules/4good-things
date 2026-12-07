@@ -1,10 +1,10 @@
 ---
 import "../styles/global.css";
 import { Image } from "astro:assets";
-import hexCoaster from "/src/assets/hero/hex-coaster_bgremoved.png";
-import orangeSqTable from "/src/assets/hero/square-table_bgremoved.png";
-import tissueBox from "/src/assets/hero/tissue-box_bgremoved.png";
-import whiteStool from "/src/assets/hero/white-stool_bgremoved.png";
+import hexCoaster from "../assets/hero/hex-coaster-background-removed.png";
+import orangeSqTable from "../assets/hero/table-background-removed.png";
+import tissueBox from "../assets/hero/tissue-box-background-removed.png";
+import whiteStool from "../assets/hero/stool-background-removed.png";
 
 const learnMoreButton = {
   children: "Learn more",
@@ -48,7 +48,7 @@ const downloadButton = {
       <div
         class="order-4 flex-1 flex justify-center items-center max-md:col-start-2 max-md:col-end-3">
         <Image
-          class="thing thing-2 h-auto w-42"
+          class="thing thing-2 h-auto w-40"
           src={whiteStool}
           priority
           alt="A white-blue-colored stool made from recycled plastic sheet"
@@ -57,7 +57,7 @@ const downloadButton = {
       <div
         class="order-2 flex-1 flex justify-center items-center max-md:col-start-2 max-md:col-end-3">
         <Image
-          class="thing thing-3 h-auto w-34"
+          class="thing thing-3 h-auto w-30"
           src={tissueBox}
           priority
           alt="A green-colored tissue box made from recycled plastic sheet"
