@@ -86,8 +86,8 @@ const downloadButton = {
       #crafted4purpose
     </h1>
     <div
-      class="flex gap-custom-2xs font-body text-body-normal text-muted-moss text-center">
-      <span>Scroll to learn more</span>
+      class="flex flex-col items-center gap-custom-2xs font-body font-medium text-body-small text-muted-moss/80 text-center">
+      <span class="uppercase tracking-wider">Scroll to learn more</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -97,15 +97,44 @@ const downloadButton = {
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
-        stroke-linejoin="round">
-        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path>
-        <path d="M8 12l4 4"></path>
-        <path d="M12 8v8"></path>
-        <path d="M16 12l-4 4"></path>
+        stroke-linejoin="round"
+        class="scroll-prompt">
+        <path d="M6 9l6 6l6 -6"></path>
       </svg>
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes gentle-bounce {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    30% {
+      translate: 0 -10px;
+    }
+
+    50% {
+      translate: 0 -4px;
+    }
+
+    70% {
+      translate: 0 -14px;
+    }
+  }
+
+  .scroll-prompt {
+    animation: gentle-bounce 2.5s cubic-bezier(0.55, 0, 0.45, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-prompt {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
   import { gsap } from "gsap/gsap-core";
