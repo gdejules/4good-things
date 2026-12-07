@@ -262,7 +262,7 @@ const rLadder = [
           </div>
           {
             circular.map(({ title, content }) => (
-              <div class="list-circular flex flex-col gap-custom-xs ml-custom-m text-muted-moss max-sm:flex-1">
+              <div class="list-circular flex flex-col gap-custom-xs ml-custom-m text-muted-moss max-sm:flex-1 cursor-pointer transition-opacity hover:opacity-90">
                 <p class="font-body font-bold text-body-large max-w-text-body-large">
                   {title}
                 </p>
@@ -281,7 +281,7 @@ const rLadder = [
           <div class="fill-ladder absolute inset-y-0 left-0 w-1 bg-cream"></div>
           {
             rLadder.map(({ title, content }) => (
-              <div class="list-ladder flex flex-col gap-custom-xs ml-custom-m text-muted-moss max-sm:flex-1">
+              <div class="list-ladder flex flex-col gap-custom-xs ml-custom-m text-muted-moss max-sm:flex-1 cursor-pointer transition-opacity hover:opacity-90">
                 <p class="font-body font-bold text-body-large max-w-text-body-large">
                   {title}
                 </p>
@@ -395,9 +395,6 @@ const rLadder = [
         });
 
       contentCircular.forEach((item, i) => {
-        // Set initial state
-        gsap.set(item, { opacity: 0, color: "var(--color-muted-moss)" });
-
         // Fade in and change color when scrolling into view
         gsap.to(item, {
           opacity: 1,
@@ -410,6 +407,10 @@ const rLadder = [
             scrub: false,
             markers: false,
           },
+        });
+
+        item.addEventListener("click", () => {
+          item.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       });
 
@@ -446,6 +447,17 @@ const rLadder = [
         });
 
       contentCircular.forEach((item, i) => {
+        item.addEventListener("click", () => {
+          const st = tlCircular.scrollTrigger;
+          if (!st) return;
+          const progress = i / (contentCircular.length - 1);
+          const targetY = st.start + (st.end - st.start) * progress;
+          window.scrollTo({
+            top: targetY,
+            behavior: "smooth",
+          });
+        });
+
         const previousItem = contentCircular[i - 1];
         if (previousItem) {
           tlCircular
@@ -500,9 +512,6 @@ const rLadder = [
         });
 
       contentLadder.forEach((item, i) => {
-        // Set initial state
-        gsap.set(item, { opacity: 0, color: "var(--color-muted-moss)" });
-
         // Fade in and change color when scrolling into view
         gsap.to(item, {
           opacity: 1,
@@ -515,6 +524,10 @@ const rLadder = [
             scrub: false,
             markers: false,
           },
+        });
+
+        item.addEventListener("click", () => {
+          item.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       });
 
@@ -551,6 +564,17 @@ const rLadder = [
         });
 
       contentLadder.forEach((item, i) => {
+        item.addEventListener("click", () => {
+          const st = tlLadder.scrollTrigger;
+          if (!st) return;
+          const progress = i / (contentLadder.length - 1);
+          const targetY = st.start + (st.end - st.start) * progress;
+          window.scrollTo({
+            top: targetY,
+            behavior: "smooth",
+          });
+        });
+
         const previousItem = contentLadder[i - 1];
         if (previousItem) {
           tlLadder
