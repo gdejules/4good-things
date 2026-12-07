@@ -130,9 +130,7 @@ const allProductsButton = {
                 {variant.images.map((image, index) => (
                   <button
                     type="button"
-                    class="aspect-square overflow-hidden bg-soft-sand transition-all ring-2"
-                    class:ring-ink={index === 0}
-                    class:ring-line={index !== 0}
+                    class="relative aspect-square overflow-hidden bg-soft-sand"
                     data-gallery-thumb={index}
                     aria-label={`Show view ${index + 1}`}
                     aria-pressed={index === 0 ? "true" : "false"}>
@@ -144,6 +142,11 @@ const allProductsButton = {
                       format="webp"
                       loading="lazy"
                       class="h-full w-full object-cover rounded-md cursor-pointer"
+                    />
+                    <span
+                      class="pointer-events-none absolute inset-0 bg-pure-white/60 transition-opacity"
+                      class:opacity-0={index === 0}
+                      data-gallery-thumb-overlay
                     />
                   </button>
                 ))}
@@ -179,7 +182,7 @@ const allProductsButton = {
           {
             colorVariants.length > 0 && (
               <div class="flex flex-col gap-custom-xs">
-                <p class="font-body font-bold text-body-normal text-deep-pine-charcoal">
+                <p class="font-body font-medium text-body-normal text-deep-pine-charcoal">
                   Color:{" "}
                   <span data-selected-color>
                     {colorVariants[0].color.data.name}
@@ -192,9 +195,10 @@ const allProductsButton = {
                   {colorVariants.map((variant, index) => (
                     <button
                       type="button"
-                      class="h-10 w-10 overflow-hidden rounded-full border-2 border-transparent ring-2 ring-green transition-all"
-                      class:ring-ink={index === 0}
-                      class:ring-line={index !== 0}
+                      class:list={[
+                        "h-10 w-10 overflow-hidden rounded-full border-2 border-transparent ring-2 transition-all",
+                        index === 0 ? "ring-green" : "ring-gray-200",
+                      ]}
                       data-color-variant={index}
                       data-color-name={variant.color.data.name}
                       aria-label={`Select ${variant.color.data.name}`}
@@ -339,8 +343,9 @@ const allProductsButton = {
           );
           thumbs.forEach((thumb) => {
             const selected = thumb.dataset.galleryThumb === activeImage;
-            thumb.classList.toggle("ring-ink", selected);
-            thumb.classList.toggle("ring-line", !selected);
+            thumb
+              .querySelector("[data-gallery-thumb-overlay]")
+              .classList.toggle("opacity-0", selected);
             thumb.setAttribute("aria-pressed", selected ? "true" : "false");
           });
         };
@@ -365,8 +370,8 @@ const allProductsButton = {
             colorButtons.forEach((colorButton) => {
               const selected =
                 colorButton.dataset.colorVariant === activeVariant;
-              colorButton.classList.toggle("ring-ink", selected);
-              colorButton.classList.toggle("ring-line", !selected);
+              colorButton.classList.toggle("ring-green", selected);
+              colorButton.classList.toggle("ring-gray-200", !selected);
               colorButton.setAttribute(
                 "aria-pressed",
                 selected ? "true" : "false",
