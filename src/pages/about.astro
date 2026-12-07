@@ -381,6 +381,56 @@ const rLadder = [
     // Check if screen is mobile or desktop (640px breakpoint)
     const isMobile = window.matchMedia("(max-width: 639px)").matches;
 
+    // ===== WHO WE ARE SECTION =====
+    const whoRows = gsap.utils
+      .toArray<HTMLElement>("#about-highlight .wrapper > div")
+      .slice(1);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (!prefersReducedMotion) {
+      whoRows.forEach((row) => {
+        const image = row.querySelector("img");
+        const text = row.querySelector("span");
+        if (!image || !text) return;
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: row,
+            start: "top 80%",
+            toggleActions: "play none none none",
+            markers: false,
+          },
+        });
+
+        timeline
+          .fromTo(
+            image,
+            { autoAlpha: 0, y: 50 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.65,
+              ease: "power3.out",
+            },
+          )
+          .fromTo(
+            text,
+            { autoAlpha: 0, y: 24 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.6,
+              ease: "power2.out",
+            },
+            "<0.15",
+          )
+          .to(image, { y: -8, duration: 0.16, ease: "power1.out" })
+          .to(image, { y: 0, duration: 0.55, ease: "bounce.out" });
+      });
+    }
+
     // ===== CIRCULAR SECTION =====
     const fillCircular = document.querySelector(".fill-circular");
     const contentCircular = gsap.utils.toArray<HTMLElement>(".list-circular");
