@@ -162,22 +162,9 @@ export default function Navigation({ logoImage }: Prop) {
   return (
     <header className="main-navigation sticky top-0 z-20 section py-custom-xs-s bg-warm-alabaster transition-colors duration-200">
       <div className="max-w-6xl mx-auto flex justify-between items-center max-md:mx-6 max-xl:mx-10">
-        <div className="max-lg:hidden">
-          <SecondaryButton
-            href={homeButton.href}
-            active={homeButton.active}
-            size={homeButton.size}>
-            <img src={logoImage.src} alt={logoImage.alt} className="w-auto" />
-          </SecondaryButton>
-        </div>
-        <div className="lg:hidden">
-          <SecondaryButton
-            href={homeButton.href}
-            active={homeButton.active}
-            size="small">
-            <img src={logoImage.src} alt={logoImage.alt} className="w-auto" />
-          </SecondaryButton>
-        </div>
+        <a href={homeButton.href}>
+          <img src={logoImage.src} alt={logoImage.alt} className="w-auto" />
+        </a>
         <nav>
           <span id="nav-label" hidden>
             Navigation
