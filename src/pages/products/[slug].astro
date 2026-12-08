@@ -65,13 +65,7 @@ const contactButton = {
   size: "large",
   active: false,
 };
-const marketplaceButton = {
-  children: "Buy product",
-  href: "https://shopee.co.id/",
-  className: "product-detail",
-  size: "large",
-  active: false,
-};
+
 const allProductsButton = {
   children: "See all",
   href: "/product",
@@ -238,7 +232,7 @@ const allProductsButton = {
               {
                 availableDimensionProps.map(([key, value]) => (
                   <li class="flex gap-custom-s justify-between">
-                    <div class="font-body text-body-normal font-normal text-muted-moss">
+                    <div class="font-body text-body-normal font-normal text-muted-moss capitalize">
                       {key}
                     </div>
                     <div class="font-body text-body-normal font-medium text-deep-pine-charcoal">
@@ -265,27 +259,18 @@ const allProductsButton = {
             </li>
           </ul>
         </div>
-        <div class="flex gap-custom-s">
-          <SocialButton
-            client:load
-            sharer={contactButton.sharer}
-            type={contactButton.type}
-            active={contactButton.active}
-            size={contactButton.size}
-            className="nav">
-            {contactButton.children}
-          </SocialButton>
-          <SecondaryButton
-            client:load
-            href={marketplaceButton.href}
-            active={marketplaceButton.active}
-            size={marketplaceButton.size}>
-            {marketplaceButton.children}
-          </SecondaryButton>
-        </div>
-        <span class="text-muted-moss font-body text-body-small font-normal"
-          >CONTACT US FOR MORE INFORMATION OR VISIT OUR MARKETPLACE FOR DIRECT
-          PURCHASE.</span
+        <SocialButton
+          client:load
+          sharer={contactButton.sharer}
+          type={contactButton.type}
+          active={contactButton.active}
+          size={contactButton.size}
+          className="nav">
+          {contactButton.children}
+        </SocialButton>
+        <span
+          class="text-muted-moss font-body text-body-small font-normal uppercase tracking-wide"
+          >contact us for more information and direct order.</span
         >
       </div>
     </div>
