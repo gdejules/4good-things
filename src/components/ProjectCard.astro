@@ -21,34 +21,35 @@ const primaryImage = images[0];
 ---
 
 <div
-  class="group isolate relative col-span-12 grid grid-cols-12 gap-x-custom-2xs max-md:flex max-md:flex-col max-md:gap-custom-s max-md:items-center max-md:p-0">
-  <div class="col-span-6 col-end-7 flex flex-col gap-custom-2xs">
+  class="group isolate relative col-span-12 grid grid-cols-12 gap-x-custom-2xs max-sm:flex max-sm:flex-col max-sm:gap-custom-xs max-sm:items-center max-sm:p-0">
+  <div class="col-span-6 col-end-7 flex flex-col gap-custom-2xs max-sm:order-2">
     <span
       class="font-body font-medium text-body-normal uppercase text-muted-moss group-hover:text-deep-pine-charcoal"
       >{client}</span
     >
-    <h3 class="font-display font-extrabold text-heading-medium tracking-wide">
+    <h3
+      class="font-display text-heading-medium tracking-wide max-lg:text-heading-small">
       <a
         href={`/projects/${slug}`}
-        class="text-deep-pine-charcoal group-hover:text-green line-clamp-3"
+        class="text-deep-pine-charcoal group-hover:text-green line-clamp-2"
         ><span class="absolute inset-0 z-10"></span>{title}</a
       >
     </h3>
     <p
-      class="font-body font-medium text-body-small max-w-max rounded-full text-muted-moss border border-[lightgrey] px-custom-xs py-custom-2xs group-hover:bg-green group-hover:text-pure-white group-hover:border-green duration-500 ease-cubic">
+      class="font-body font-medium text-body-small max-w-max rounded-full text-muted-moss border border-[lightgrey] px-custom-xs py-custom-2xs group-hover:bg-green group-hover:text-pure-white group-hover:border-green duration-500 ease-cubic max-lg:bg-green max-lg:text-pure-white">
       {recycledWeight} of plastic waste recycled
     </p>
     <p
-      class="font-body font-normal text-body-normal text-muted-moss line-clamp-2 my-custom-s group-hover:text-deep-pine-charcoal">
+      class="font-body font-normal text-body-normal text-muted-moss line-clamp-2 my-custom-s group-hover:text-deep-pine-charcoal max-md:hidden">
       {description}
     </p>
-    <div class="h-8 flex items-end">
+    <div class="h-8 max-md:py-custom-s flex items-end">
       <span
-        class="h-full font-body text-body-normal font-normal text-muted-moss tracking-wide group-hover:text-green group-hover:font-bold duration-500 ease-cubic max-md:text-green"
+        class="h-full font-body text-body-normal font-normal text-muted-moss tracking-wide group-hover:text-green duration-500 ease-cubic max-lg:text-green"
         >Read article</span
       >
       <span
-        class="h-full invisible text-green group-hover:visible group-hover:scale-100 group-hover:translate-x-2 duration-500 ease-cubic max-md:visible">
+        class="h-full invisible text-green group-hover:visible group-hover:scale-100 group-hover:translate-x-2 duration-500 ease-cubic max-lg:visible">
         <svg
           class="w-6 h-6"
           aria-hidden="true"
@@ -68,7 +69,7 @@ const primaryImage = images[0];
     </div>
   </div>
   <div
-    class="col-span-6 col-end-13 px-custom-m-l py-custom-l-xl max-md:px-custom-2xs-xl">
+    class="col-span-6 col-end-13 px-custom-m-l py-custom-l-xl max-md:px-custom-2xs-xl max-sm:order-1 max-sm:py-custom-xs">
     <Image
       class="object-cover object-center w-full aspect-auto rounded-2xl group-hover:scale-100 group-hover:-translate-y-1 group-hover:-translate-x-1 group-hover:shadow-tl-solid-honey duration-500 ease-cubic"
       src={primaryImage.src}
