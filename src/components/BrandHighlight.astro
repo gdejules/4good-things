@@ -38,11 +38,11 @@ const allStats = await getCollection("stats");
       meaningful products.
     </span>
     <div
-      class="col-span-4 col-end-5 row-span-2 row-end-3 pt-custom-l-s self-center flex flex-col gap-custom-m max-sm:order-2 max-sm:items-center">
+      class="col-span-4 col-end-5 row-span-2 row-end-3 pt-custom-l-s self-center flex flex-col gap-custom-m max-lg:col-span-5 max-lg:col-end-6 max-sm:order-2 max-sm:items-center">
       {allStats.map((s) => <StatCard stat={s} />)}
     </div>
     <div
-      class="col-span-3 col-end-13 row-span-1 row-end-3 my-custom-l justify-self-end self-start max-sm:order-3">
+      class="col-span-3 col-end-13 row-span-1 row-end-3 my-custom-l justify-self-end items-start max-sm:order-3 max-sm:self-center">
       <PrimaryButton
         client:load
         transition:persist
@@ -133,12 +133,12 @@ background-size: cover;`}>
       />
     </div>
     <h3
-      class="col-span-6 col-end-13 row-span-1 row-end-9 py-custom-2xl-3xl text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal max-sm:order-5 max-sm:text-center">
+      class="col-span-6 col-end-13 row-span-1 row-end-9 py-custom-2xl-3xl text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal max-sm:order-6 max-sm:text-center">
       By doing so, we give plastic waste a second life and turn it into
       something impactful.
     </h3>
     <div
-      class="col-span-5 col-end-6 row-span-2 row-end-9 px-custom-l-xl py-custom-2xl-3xl max-sm:order-6 max-sm:px-custom-s-l">
+      class="col-span-5 col-end-6 row-span-2 row-end-9 px-custom-l-xl py-custom-2xl-3xl max-sm:order-5 max-sm:px-custom-s-l">
       <Image
         class="object-cover object-center w-full aspect-auto rounded-2xl rotate-3 shadow-tl-solid-green"
         src={signatureProducts}
