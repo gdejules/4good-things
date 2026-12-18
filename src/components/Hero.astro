@@ -1,26 +1,10 @@
 ---
 import "../styles/global.css";
 import { Image } from "astro:assets";
-import hexCoaster from "../assets/hero/hex-coaster-background-removed.png";
-import orangeSqTable from "../assets/hero/table-background-removed.png";
-import tissueBox from "../assets/hero/tissue-box-background-removed.png";
-import whiteStool from "../assets/hero/stool-background-removed.png";
-
-const learnMoreButton = {
-  children: "Learn more",
-  href: "/about",
-  className: "about-content",
-  size: "large",
-  active: false,
-};
-const downloadButton = {
-  children: "Catalogue",
-  href: "/downloads/REV-1 Catalogue 4GoodThings.pdf",
-  download: "Product Catalogue",
-  className: "download",
-  size: "large",
-  active: false,
-};
+import orangeSqTable from "../assets/hero/orange-table-background-removed.png";
+import greenStool from "../assets/hero/green-stool-background-removed.png";
+import trashBin from "../assets/hero/trash-bin-background-removed.png";
+import blueTrophy from "../assets/hero/trophy-background-removed.png";
 ---
 
 <section
@@ -42,30 +26,30 @@ const downloadButton = {
     <div
       class="order-2 mt-custom-s-m col-span-12 col-end-13 flex justify-between items-end gap-x-custom-xs-s gap-y-custom-xs-s max-md:mt-0 max-lg:grid max-lg:grid-cols-2">
       <div
-        class="order-3 flex-1 flex justify-center items-center max-lg:col-start-1 max-lg:col-end-2">
+        class="order-4 flex-1 flex justify-center items-center max-lg:col-start-1 max-lg:col-end-2">
         <Image
-          class="thing thing-1 h-auto w-24 max-sm:w-22"
-          src={hexCoaster}
+          class="thing thing-1 h-auto w-72 max-sm:w-48"
+          src={trashBin}
           priority
-          alt="A red-colored hexagonal coaster made from recycled plastic sheet"
+          alt="Three mix-colored trash-bins made from recycled plastic sheet"
         />
       </div>
       <div
-        class="order-4 flex-1 flex justify-center items-center max-lg:col-start-2 max-lg:col-end-3">
+        class="order-3 flex-1 flex justify-center items-center max-lg:col-start-2 max-lg:col-end-3">
         <Image
-          class="thing thing-2 h-auto w-40 max-sm:w-34"
-          src={whiteStool}
+          class="thing thing-2 h-auto w-32 max-sm:w-28"
+          src={greenStool}
           priority
-          alt="A white-blue-colored stool made from recycled plastic sheet"
+          alt="A green-colored stool made from recycled plastic sheet"
         />
       </div>
       <div
         class="order-2 flex-1 flex justify-center items-center max-lg:col-start-2 max-lg:col-end-3">
         <Image
-          class="thing thing-3 h-auto w-30 max-sm:w-26"
-          src={tissueBox}
+          class="thing thing-3 h-auto w-28 max-sm:w-22"
+          src={blueTrophy}
           priority
-          alt="A green-colored tissue box made from recycled plastic sheet"
+          alt="A blue-colored trophy made from recycled plastic sheet"
         />
       </div>
       <div

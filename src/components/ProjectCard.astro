@@ -9,7 +9,14 @@ const source = "data" in project ? project.data : project;
 const slug =
   "slug" in project ? project.slug : project.id.replace(/\.(md|mdx)$/, "");
 
-const { client, title, type, recycledWeight, description, images = [] } = source;
+const {
+  client,
+  title,
+  type,
+  recycledWeight,
+  description,
+  images = [],
+} = source;
 const primaryImage = images[0];
 ---
 
@@ -40,7 +47,8 @@ const primaryImage = images[0];
         class="h-full font-body text-body-normal font-normal text-muted-moss tracking-wide group-hover:text-green group-hover:font-bold duration-500 ease-cubic max-md:text-green"
         >Read article</span
       >
-      <span class="h-full invisible text-green group-hover:visible group-hover:scale-100 group-hover:translate-x-2 duration-500 ease-cubic max-md:visible">
+      <span
+        class="h-full invisible text-green group-hover:visible group-hover:scale-100 group-hover:translate-x-2 duration-500 ease-cubic max-md:visible">
         <svg
           class="w-6 h-6"
           aria-hidden="true"
