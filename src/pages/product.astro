@@ -8,9 +8,9 @@ import {
   DownloadButton,
 } from "../components/CustomAwesomeButton";
 
-import multiStool from "../assets/product-page/3in1-stool.jpg"
+import heroProducts from "../assets/product-page/hero-products .jpeg";
 import justStool from "./../assets/just-stool.jpeg";
-import lowTable from "../assets/product-page/low-table.jpg"
+import lowTable from "../assets/product-page/low-table.jpg";
 
 import { getCollection } from "astro:content";
 import ProductCard from "../components/ProductCard.astro";
@@ -18,9 +18,9 @@ const allProducts = await getCollection("products");
 import ColorCard from "../components/ColorCard.astro";
 const allColors = await getCollection("colors");
 const optimizeHeaderImage = await getImage({
-  src: multiStool,
+  src: heroProducts,
   format: "webp",
-  quality: 90,
+  quality: 100,
   width: 1440,
 });
 
@@ -42,19 +42,27 @@ const downloadButton = {
 ---
 
 <BaseLayout>
-  <section id="project-header" class="section"
+  <section
+    id="project-header"
+    class="section"
     style={`background-image: url('${optimizeHeaderImage.src}');
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: center;`}>
-    <div class="bg-linear-to-b from-warm-alabaster via-transparent to-forest-shadow">
+    background-position: 50% 70%;`}>
+    <div
+      class="bg-linear-to-b from-warm-alabaster via-transparent to-forest-shadow">
       <div class="wrapper grid-rows-3 row-auto py-custom-xl">
-        <h1 class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
+        <h1
+          class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
           Our Products
         </h1>
-        <div class="col-span-6 col-end-13 row-span-1 row-end-4 flex flex-col items-end gap-custom-s">
+        <div
+          class="col-span-6 col-end-13 row-span-1 row-end-4 flex flex-col items-end gap-custom-s">
           <p class="text-body-normal max-w-text-body-normal text-pure-white">
-            Our products are designed and produced efficiently, with less waste, and easy to assemble, guided by principle that it should be useful and meaningful. Explore our products below or download our latest catalog.
+            Our products are designed and produced efficiently, with less waste,
+            and easy to assemble, guided by principle that it should be useful
+            and meaningful. Explore our products below or download our latest
+            catalog.
           </p>
           <DownloadButton
             client:load
@@ -115,9 +123,9 @@ const downloadButton = {
           alt="signature stool with white and blue color"
         />
         <Image
-        class="w-1/2 h-full object-cover"
-        src={lowTable}
-        alt="a red low square table"
+          class="w-1/2 h-full object-cover"
+          src={lowTable}
+          alt="a red low square table"
         />
       </div>
       <div
@@ -150,7 +158,8 @@ const downloadButton = {
           Good Sheets Colors
         </h2>
         <p class="max-w-text-body-normal text-muted-moss">
-          Good Sheet is how we called our recycled plastic sheets. Browse all the available colors below for your custom products!
+          Good Sheet is how we called our recycled plastic sheets. Browse all
+          the available colors below for your custom products!
         </p>
       </div>
       <div
