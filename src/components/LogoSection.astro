@@ -1,7 +1,115 @@
 ---
 import LogoLoop, { type LogoItem } from "./LogoLoop";
+import { getImage } from "astro:assets";
 
-const clientLogos: LogoItem[] = [
+import aloha from "../assets/companies/aloha.png";
+import asri from "../assets/companies/asri.png";
+import bbraun from "../assets/companies/bbraun.png";
+import cafeBrasserie from "../assets/companies/cafe-brasserie.png";
+import fhi from "../assets/companies/fhi.png";
+import grandGalaxy from "../assets/companies/grand-galaxy-park.png";
+import jazzKebun from "../assets/companies/jazz-kebun.png";
+import kalbeFarma from "../assets/companies/kalbe-farma.png";
+import mazda from "../assets/companies/mazda.png";
+import moi from "../assets/companies/moi.png";
+import panorama from "../assets/companies/panorama-media.png";
+import permata from "../assets/companies/permata-bank.png";
+import petronas from "../assets/companies/petronas-hozontal.png";
+import qnb from "../assets/companies/qnb.png";
+import whiley from "../assets/companies/whiley.png";
+
+const optAloha = await getImage({
+  src: aloha,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optAsri = await getImage({
+  src: asri,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optBraun = await getImage({
+  src: bbraun,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optCafe = await getImage({
+  src: cafeBrasserie,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optFhi = await getImage({
+  src: fhi,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optGrandGalaxy = await getImage({
+  src: grandGalaxy,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optJazzKebun = await getImage({
+  src: jazzKebun,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optKalbe = await getImage({
+  src: kalbeFarma,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optMazda = await getImage({
+  src: mazda,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optMoi = await getImage({
+  src: moi,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optPanorama = await getImage({
+  src: panorama,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optPermata = await getImage({
+  src: permata,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optPetronas = await getImage({
+  src: petronas,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optQnb = await getImage({
+  src: qnb,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optWhiley = await getImage({
+  src: whiley,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+
+const clientLogosTop: LogoItem[] = [
   { src: "/logos/ashta.png", alt: "ashta district 8 logo" },
   { src: "/logos/four-seasons.png", alt: "four seasons logo" },
   { src: "/logos/heineken.png", alt: "heineken logo" },
@@ -15,6 +123,24 @@ const clientLogos: LogoItem[] = [
   { src: "/logos/samsonite.png", alt: "samsonite logo" },
   { src: "/logos/xlsmart.png", alt: "xl smart logo" },
 ];
+
+const clientLogosBottom: LogoItem[] = [
+  { src: optAloha.src, alt: "Aloha logo" },
+  { src: optAsri.src, alt: "ASRI logo" },
+  { src: optBraun.src, alt: "BBraun logo" },
+  { src: optCafe.src, alt: "Cafe & Brasserie Expo Indonesia logo" },
+  { src: optFhi.src, alt: "Food & Hotel Indonesia logo" },
+  { src: optGrandGalaxy.src, alt: "Grand Galaxy Park logo" },
+  { src: optJazzKebun.src, alt: "Jazz di Kebun logo" },
+  { src: optKalbe.src, alt: "Kalbe Farma logo" },
+  { src: optMazda.src, alt: "Kalbe Farma logo" },
+  { src: optMoi.src, alt: "Kalbe Farma logo" },
+  { src: optPanorama.src, alt: "Kalbe Farma logo" },
+  { src: optPermata.src, alt: "Kalbe Farma logo" },
+  { src: optPetronas.src, alt: "Kalbe Farma logo" },
+  { src: optQnb.src, alt: "Kalbe Farma logo" },
+  { src: optWhiley.src, alt: "Kalbe Farma logo" },
+];
 ---
 
 <section class="section py-custom-3xl bg-soft-sand">
@@ -22,9 +148,9 @@ const clientLogos: LogoItem[] = [
     class="font-display text-heading-medium text-muted-moss text-center mb-custom-m-l">
     Our past collaborations
   </h2>
-  <div style={{ height: "240px", position: "relative", overflow: "hidden"}}>
+  <div style={{ height: "240px", position: "relative", overflow: "hidden" }}>
     <LogoLoop
-      logos={clientLogos}
+      logos={clientLogosTop}
       speed={130}
       direction="left"
       logoHeight={100}
@@ -37,7 +163,7 @@ const clientLogos: LogoItem[] = [
       client:visible
     />
     <LogoLoop
-      logos={clientLogos}
+      logos={clientLogosBottom}
       speed={130}
       direction="right"
       logoHeight={100}
