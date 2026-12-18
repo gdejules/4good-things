@@ -3,23 +3,37 @@ import LogoLoop, { type LogoItem } from "./LogoLoop";
 import { getImage } from "astro:assets";
 
 import aloha from "../assets/companies/aloha.png";
+import ashta from "../assets/companies/ashta.png";
 import asri from "../assets/companies/asri.png";
 import bbraun from "../assets/companies/bbraun.png";
 import cafeBrasserie from "../assets/companies/cafe-brasserie.png";
 import fhi from "../assets/companies/fhi.png";
+import fourSeasons from "../assets/companies/four-seasons.png";
 import grandGalaxy from "../assets/companies/grand-galaxy-park.png";
+import heineken from "../assets/companies/heineken.png";
+import ikea from "../assets/companies/ikea.png";
 import jazzKebun from "../assets/companies/jazz-kebun.png";
+import junglePadel from "../assets/companies/jungle-padel.png";
 import kalbeFarma from "../assets/companies/kalbe-farma.png";
 import mazda from "../assets/companies/mazda.png";
 import moi from "../assets/companies/moi.png";
 import panorama from "../assets/companies/panorama-media.png";
 import permata from "../assets/companies/permata-bank.png";
 import petronas from "../assets/companies/petronas-hozontal.png";
+import prasetiyaMulya from "../assets/companies/prasetiya-mulya.png";
 import qnb from "../assets/companies/qnb.png";
+import samsonite from "../assets/companies/samsonite.png";
 import whiley from "../assets/companies/whiley.png";
+import xlsmart from "../assets/companies/xlsmart.png";
 
 const optAloha = await getImage({
   src: aloha,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optAstha = await getImage({
+  src: ashta,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -48,14 +62,38 @@ const optFhi = await getImage({
   quality: 90,
   width: 1440,
 });
+const optFourSeasons = await getImage({
+  src: fourSeasons,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optGrandGalaxy = await getImage({
   src: grandGalaxy,
   format: "webp",
   quality: 90,
   width: 1440,
 });
+const optHeineken = await getImage({
+  src: heineken,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optIkea = await getImage({
+  src: ikea,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optJazzKebun = await getImage({
   src: jazzKebun,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optJungle = await getImage({
+  src: junglePadel,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -96,8 +134,20 @@ const optPetronas = await getImage({
   quality: 90,
   width: 1440,
 });
+const optPrasmul = await getImage({
+  src: prasetiyaMulya,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optQnb = await getImage({
   src: qnb,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optSamsonite = await getImage({
+  src: samsonite,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -108,20 +158,26 @@ const optWhiley = await getImage({
   quality: 90,
   width: 1440,
 });
+const optXLSmart = await getImage({
+  src: xlsmart,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 
 const clientLogosTop: LogoItem[] = [
-  { src: "/logos/ashta.png", alt: "ashta district 8 logo" },
-  { src: "/logos/four-seasons.png", alt: "four seasons logo" },
-  { src: "/logos/heineken.png", alt: "heineken logo" },
-  { src: "/logos/ikea.png", alt: "ikea logo" },
-  { src: "/logos/jungle-padel.png", alt: "jungle padel logo" },
-  { src: "/logos/petronas.png", alt: "petronas logo" },
+  { src: optAstha.src, alt: "ashta district 8 logo" },
+  { src: optFourSeasons.src, alt: "four seasons logo" },
+  { src: optHeineken.src, alt: "heineken logo" },
+  { src: optIkea.src, alt: "ikea logo" },
+  { src: optJungle.src, alt: "jungle padel logo" },
+  { src: optPetronas.src, alt: "petronas logo" },
   {
-    src: "/logos/prasetiya-mulya.png",
+    src: optPrasmul.src,
     alt: "universitas prasetiya mulya logo",
   },
-  { src: "/logos/samsonite.png", alt: "samsonite logo" },
-  { src: "/logos/xlsmart.png", alt: "xl smart logo" },
+  { src: optSamsonite.src, alt: "samsonite logo" },
+  { src: optXLSmart.src, alt: "xl smart logo" },
 ];
 
 const clientLogosBottom: LogoItem[] = [
