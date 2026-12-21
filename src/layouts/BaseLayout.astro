@@ -28,7 +28,7 @@ const optimizedLogo = await getImage({
     <Font cssVariable="--font-neo-sans" />
     <ClientRouter />
   </head>
-  <body class="bg-warm-alabaster">
+  <body>
     <NavBar
       client:load
       transition:persist="navbar"
@@ -37,9 +37,7 @@ const optimizedLogo = await getImage({
         alt: "4GoodThings logo",
       }}
     />
-    <main>
-      <slot />
-    </main>
+    <slot />
     <Footer />
   </body>
 </html>

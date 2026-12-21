@@ -88,8 +88,8 @@ export default function Navigation({ logoImage }: Prop) {
 
       let isAtTop = window.scrollY <= 1;
 
-      navigation.classList.toggle("bg-warm-alabaster", isAtTop);
-      navigation.classList.toggle("bg-transparent", !isAtTop);
+      navigation.classList.toggle("bg-transparent", isAtTop);
+      navigation.classList.toggle("backdrop-blur-md", !isAtTop);
 
       const showAnim = gsap
         .fromTo(
@@ -112,8 +112,8 @@ export default function Navigation({ logoImage }: Prop) {
           const atTop = self.scroll() <= 1;
           if (atTop !== isAtTop) {
             isAtTop = atTop;
-            navigation.classList.toggle("bg-warm-alabaster", atTop);
-            navigation.classList.toggle("bg-transparent", !atTop);
+            navigation.classList.toggle("bg-transparent", atTop);
+            navigation.classList.toggle("bg-blur-md", !atTop);
           }
 
           self.direction === -1 ? showAnim.play() : showAnim.reverse();
@@ -158,8 +158,8 @@ export default function Navigation({ logoImage }: Prop) {
   }, [isMenuOpen]);
 
   return (
-    <header className="main-navigation sticky top-0 z-20 section py-custom-xs-s bg-warm-alabaster transition-colors duration-200">
-      <div className="max-w-6xl mx-auto flex justify-between items-center max-md:mx-6 max-xl:mx-10">
+    <header className="main-navigation fixed inset-x-0 top-0 z-50 section py-custom-xs-s">
+      <div className="mx-custom-l-m flex justify-between items-center max-md:mx-6 max-xl:mx-10">
         <a href={homeButton.href}>
           <img src={logoImage.src} alt={logoImage.alt} className="w-auto" />
         </a>
