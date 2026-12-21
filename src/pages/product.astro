@@ -6,6 +6,7 @@ import { getImage } from "astro:assets";
 import {
   PrimaryButton,
   DownloadButton,
+  ExternalLink,
 } from "../components/CustomAwesomeButton";
 
 import heroProducts from "../assets/product-page/hero-products .jpeg";
@@ -25,14 +26,14 @@ const optimizeHeaderImage = await getImage({
 });
 
 const marketplaceButton = {
-  children: "Visit site",
+  type: "primary",
+  children: "Visit marketplace",
   href: "https://shopee.co.id/",
   className: "marketplace-site",
-  size: "large",
-  active: false,
+  size: null,
 };
 const downloadButton = {
-  children: "Download Catalogue",
+  children: "Download catalogue",
   href: "/downloads/REV-1 Catalogue 4GoodThings.pdf",
   download: "Product Catalogue",
   className: "download",
@@ -141,13 +142,14 @@ const downloadButton = {
             >Visit our marketplace site for purchase outside of Indonesia.</span
           >
         </div>
-        <PrimaryButton
+        <ExternalLink
           client:load
+          type={marketplaceButton.type}
           href={marketplaceButton.href}
-          active={marketplaceButton.active}
+          className={marketplaceButton.className}
           size={marketplaceButton.size}>
           {marketplaceButton.children}
-        </PrimaryButton>
+        </ExternalLink>
       </div>
     </div>
   </section>

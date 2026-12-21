@@ -7,11 +7,13 @@ import "@rcaferati/react-awesome-button/styles.css";
 import type { ReactNode } from "react";
 
 interface ButtonProps {
+  type?: string;
   children?: ReactNode;
   href?: string;
   size: string | null;
-  active: boolean;
+  active?: boolean;
   before?: ReactNode;
+  after?: ReactNode;
   download?: string;
   className?: string;
   onPress?: (event: any) => void;
@@ -23,7 +25,7 @@ interface SocialButtonProps {
   sharer?: object;
   href?: string;
   size: string;
-  active: boolean;
+  active?: boolean;
   before?: ReactNode;
   className?: string;
   aria?: string;
@@ -49,6 +51,7 @@ function PrimaryButton({
   size,
   active,
   before,
+  after,
   className,
 }: ButtonProps) {
   return (
@@ -58,6 +61,7 @@ function PrimaryButton({
       size={size}
       active={active}
       before={before}
+      after={after}
       className={className}>
       <span className="font-display text-body-normal max-lg:text-body-small tracking-widest">
         {children}
@@ -294,6 +298,39 @@ function CloseMenuSlider({ size, active, className, onPress }: ButtonProps) {
   );
 }
 
+function ArrowUp() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M17 7l-10 10" />
+      <path d="M8 7l9 0l0 9" />
+    </svg>
+  );
+}
+
+function ExternalLink({ type, href, size, className, children }: ButtonProps) {
+  return (
+    <AwesomeButton
+      type={type}
+      href={href}
+      after={<ArrowUp />}
+      size={size}
+      className={className}>
+      <span className="font-display text-body-normal max-lg:text-body-small tracking-widest">
+        {children}
+      </span>
+    </AwesomeButton>
+  );
+}
+
 export {
   PrimaryButton,
   SecondaryButton,
@@ -304,4 +341,5 @@ export {
   Mail,
   HamburgerMenu,
   CloseMenuSlider,
+  ExternalLink,
 };
