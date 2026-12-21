@@ -3,7 +3,7 @@ import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getImage } from "astro:assets";
 
-import alohaShreddedTrash from "./../assets/aloha-shredded-trash.jpg"
+import ourProject from "../assets/project-page/our-project.png";
 
 import { getCollection } from "astro:content";
 import ProjectCard from "../components/ProjectCard.astro";
@@ -15,7 +15,7 @@ const allGeneralProjects = await getCollection("projects", ({ data }) => {
   return data.type === "General Project";
 });
 const optimizedHeaderBg = await getImage({
-  src: alohaShreddedTrash,
+  src: ourProject,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -48,16 +48,24 @@ const downloadButton = {
 ---
 
 <BaseLayout>
-  <section id="project-header" class="section bg-warm-alabaster"
-  style={`background-image: url('${optimizedHeaderBg.src}');
+  <section
+    id="project-header"
+    class="section bg-warm-alabaster"
+    style={`background-image: url('${optimizedHeaderBg.src}');
 background-size: cover;`}>
-    <div class="bg-linear-to-b from-warm-alabaster via-transparent to-forest-shadow">
+    <div
+      class="bg-linear-to-b from-warm-alabaster via-transparent to-forest-shadow">
       <div class="wrapper grid-rows-3 row-auto py-custom-xl">
-        <h1 class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
+        <h1
+          class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
           Our Projects
         </h1>
-        <p class="col-span-6 col-end-13 row-span-1 row-end-4 text-body-normal max-w-text-body-normal text-pure-white">
-          We actively collaborating with brands and institutions to inspire environmental and sustainable practices. Our projects also can be tailored based on your needs to bring more impacts for your initiatives or businesses.
+        <p
+          class="col-span-6 col-end-13 row-span-1 row-end-4 text-body-normal max-w-text-body-normal text-pure-white">
+          We actively collaborating with brands and institutions to inspire
+          environmental and sustainable practices. Our projects also can be
+          tailored based on your needs to bring more impacts for your
+          initiatives or businesses.
         </p>
       </div>
     </div>
