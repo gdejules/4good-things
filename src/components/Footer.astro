@@ -2,22 +2,24 @@
 import "../styles/global.css";
 import { getImage } from "astro:assets";
 import { Image } from "astro:assets";
-import logo from "/public/4goodthings-logo-center_1.png";
+import logo from "../assets/4goodthings-dark-logo-site-clipped.png";
 import { SocialButton } from "./CustomAwesomeButton";
 
-import footerBackground from "../assets/pattern-colors/forest-green.png";
+import footerBg from "../assets/footer/footer-bg.jpeg";
 
-const patternBg = await getImage({
-  src: footerBackground,
+const optimizedPatternBg = await getImage({
+  src: footerBg,
   format: "avif",
-  quality: 80,
+  quality: 90,
   width: 1440,
-})
+});
 
 const whatsappButton = {
   href: "https://wa.me/6281113805807?text=Hi%20I'm%20interested%20in%20your%20products",
   type: "whatsapp",
   size: "small",
+  className: "footer-social",
+  aria: "Open Whatsapp link",
   active: false,
 };
 
@@ -25,6 +27,8 @@ const instaButton = {
   href: "https://www.instagram.com/4goodthings_/",
   type: "instagram",
   size: "small",
+  className: "footer-social",
+  aria: "Open Instagram link",
   active: false,
 };
 
@@ -32,16 +36,18 @@ const mailButton = {
   href: "mailto:weare4goodthings@gmail.com",
   type: "messenger",
   size: "small",
+  className: "footer-social",
+  aria: "Open Email link",
   active: false,
 };
 ---
 
-<footer 
-class="section pt-custom-2xl pb-custom-m"
-style={`background-image: linear-gradient(
-  rgb(0 0 0 / 25%),
-  rgb(0 0 0 / 25%)
-), url('${patternBg.src}');
+<footer
+  class="section pt-custom-2xl pb-custom-m"
+  style={`background-image: linear-gradient(
+  rgb(255 255 255 / 56%),
+  rgb(255 255 255 / 56%)
+), url('${optimizedPatternBg.src}');
 background-size: cover;`}>
   <div class="w-auto flex flex-col gap-custom-2xl items-center">
     <div
@@ -56,25 +62,24 @@ background-size: cover;`}>
           logo"
         />
       </div>
-      <div
-        class="col-span-6 col-end-10 row-end-2">
+      <div class="col-span-6 col-end-10 row-end-2">
         <ul
-          class="flex justify-between text-pure-white font-body font-normal text-body-large tracking-widest max-sm:flex-col max-sm:items-center max-lg:gap-custom-m">
-          <li><a href="/" class="hover:text-cream"> Home </a></li>
-          <li><a href="/about" class="hover:text-cream"> About </a></li>
-          <li><a href="/product" class="hover:text-cream"> Product </a></li>
-          <li><a href="/project" class="hover:text-cream"> Project </a></li>
+          class="flex justify-between text-deep-pine-charcoal font-body font-medium text-body-large tracking-widest max-sm:flex-col max-sm:items-center max-lg:gap-custom-m">
+          <li><a href="/" class="hover:text-green"> Home </a></li>
+          <li><a href="/about" class="hover:text-green"> About </a></li>
+          <li><a href="/product" class="hover:text-green"> Product </a></li>
+          <li><a href="/project" class="hover:text-green"> Project </a></li>
         </ul>
       </div>
       <div
         class="col-span-10 col-end-12 row-end-3 py-custom-l-xl flex flex-col gap-custom-m items-center">
-        <div
-          class="flex flex-col gap-custom-xs items-center">
-          <span class="text-pure-white font-display text-heading-large text-center">
+        <div class="flex flex-col gap-custom-xs items-center">
+          <span
+            class="text-deep-pine-charcoal font-display text-heading-large text-center">
             let’s create impact together!
           </span>
           <span
-            class="text-pure-white font-body font-normal text-body-normal text-center">
+            class="text-deep-pine-charcoal font-body font-medium text-body-normal text-center">
             Contact us for more information and follow along to see our journey.
           </span>
         </div>
@@ -84,6 +89,8 @@ background-size: cover;`}>
             type={whatsappButton.type}
             href={whatsappButton.href}
             size={whatsappButton.size}
+            className={whatsappButton.className}
+            aria={whatsappButton.aria}
             active={whatsappButton.active}
           />
           <SocialButton
@@ -91,6 +98,8 @@ background-size: cover;`}>
             type={instaButton.type}
             href={instaButton.href}
             size={instaButton.size}
+            className={instaButton.className}
+            aria={instaButton.aria}
             active={instaButton.active}
           />
           <SocialButton
@@ -98,12 +107,14 @@ background-size: cover;`}>
             type={mailButton.type}
             href={mailButton.href}
             size={mailButton.size}
+            className={mailButton.className}
+            aria={mailButton.aria}
             active={mailButton.active}
           />
         </div>
       </div>
     </div>
-    <div class="text-pure-white font-body font-normal text-body-normal">
+    <div class="text-deep-pine-charcoal font-body font-medium text-body-normal">
       ©2026 4GoodThings
     </div>
   </div>

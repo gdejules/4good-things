@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 interface ButtonProps {
   children?: ReactNode;
   href?: string;
-  size: string;
+  size: string | null;
   active: boolean;
   before?: ReactNode;
   download?: string;
@@ -26,6 +26,7 @@ interface SocialButtonProps {
   active: boolean;
   before?: ReactNode;
   className?: string;
+  aria?: string;
 }
 
 // Icon rendering helper
@@ -96,6 +97,7 @@ function SocialButton({
   sharer,
   href,
   className,
+  aria,
 }: SocialButtonProps) {
   return (
     <AwesomeButtonSocial
@@ -104,7 +106,11 @@ function SocialButton({
       before={getIconForType(type)}
       sharer={sharer}
       href={href}
-      containerProps={{ target: "_blank", rel: "noreferrer noopener" }}
+      containerProps={{
+        "aria-label": aria,
+        target: "_blank",
+        rel: "noreferrer noopener",
+      }}
       className={className}>
       <span className="font-display text-body-normal max-lg:text-body-small tracking-widest">
         {children}
