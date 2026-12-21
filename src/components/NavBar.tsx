@@ -70,8 +70,6 @@ const closeSliderButton = {
 interface ImageData {
   src: string;
   alt: string;
-  height?: number;
-  width?: number;
 }
 
 interface Prop {

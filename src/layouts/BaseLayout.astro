@@ -9,7 +9,9 @@ import Footer from "../components/Footer.astro";
 
 const optimizedLogo = await getImage({
   src: logo,
+  format: "avif",
   alt: "4GoodThings Logo",
+  quality: 90,
   height: 32,
 });
 ---
@@ -30,7 +32,10 @@ const optimizedLogo = await getImage({
     <NavBar
       client:load
       transition:persist="navbar"
-      logoImage={{ src: optimizedLogo.src, alt: "4GoodThings logo" }}
+      logoImage={{
+        src: optimizedLogo.src,
+        alt: "4GoodThings logo",
+      }}
     />
     <main>
       <slot />
