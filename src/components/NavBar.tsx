@@ -86,10 +86,13 @@ export default function Navigation({ logoImage }: Prop) {
         document.querySelector<HTMLElement>(".main-navigation");
       if (!navigation) return;
 
-      let isAtTop = window.scrollY <= 1;
+      const updateScrollState = (atTop: boolean) => {
+        navigation.classList.toggle("bg-transparent", atTop);
+        navigation.classList.toggle("bg-warm-alabaster/16", !atTop);
+        navigation.classList.toggle("backdrop-blur-sm", !atTop);
+      };
 
-      navigation.classList.toggle("bg-transparent", isAtTop);
-      navigation.classList.toggle("backdrop-blur-md", !isAtTop);
+      updateScrollState(window.scrollY <= 1);
 
       const showAnim = gsap
         .fromTo(
@@ -103,21 +106,22 @@ export default function Navigation({ logoImage }: Prop) {
         )
         .progress(1);
 
-      ScrollTrigger.create({
+      const scrollTrigger = ScrollTrigger.create({
         trigger: document.documentElement,
         start: "top top",
         end: "max",
         // markers: true,
         onUpdate: (self) => {
-          const atTop = self.scroll() <= 1;
-          if (atTop !== isAtTop) {
-            isAtTop = atTop;
-            navigation.classList.toggle("bg-transparent", atTop);
-            navigation.classList.toggle("bg-blur-md", !atTop);
-          }
+          updateScrollState(self.scroll() <= 1);
 
           self.direction === -1 ? showAnim.play() : showAnim.reverse();
         },
+      });
+
+      requestAnimationFrame(() => {
+        updateScrollState(window.scrollY <= 1);
+        scrollTrigger.refresh();
+        updateScrollState(window.scrollY <= 1);
       });
     },
     { dependencies: [isMobile], revertOnUpdate: true },
