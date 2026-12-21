@@ -10,11 +10,12 @@ import hexTrophy from "../assets/hero/hex-trophy-background-removed.png";
 <section
   id="hero"
   class="section flex flex-col h-dvh relative py-custom-xl-2xl max-md:py-custom-m bg-warm-alabaster">
-  <div class="wrapper pt-custom-xl-m pb-custom-l-s">
+  <div
+    class="max-w-600 mx-auto px-custom-s-l grid grid-cols-12 gap-x-custom-2xs gap-y-custom-l-xl max-md:flex max-md:flex-col max-md:mx-6 max-xl:mx-10 pt-custom-2xl pb-custom-l-s">
     <div
-      class="order-1 col-span-12 col-end-13 grid grid-cols-12 gap-x-custom-2xs items-center max-md:flex max-md:flex-col max-md:items-center max-md:gap-custom-s-m">
+      class="col-span-12 col-end-13 grid grid-cols-12 gap-x-custom-2xs items-center max-md:flex max-md:flex-col max-md:items-center max-md:gap-custom-s-m">
       <span
-        class="col-start-1 col-span-2 font-body font-medium text-body-large max-w-text-body-large text-muted-moss max-lg:col-span-3 max-md:text-center">
+        class="col-start-1 col-span-4 font-body font-medium text-body-large max-w-text-body-large text-muted-moss max-lg:col-span-3 max-md:text-center">
         Good Things are Coming to You
       </span>
       <span
@@ -23,48 +24,48 @@ import hexTrophy from "../assets/hero/hex-trophy-background-removed.png";
         impactful
       </span>
     </div>
+  </div>
+  <div
+    class="tag w-full absolute place-self-center inset-x-0 bottom-0 pt-custom-s pb-custom-2xs flex flex-col items-center">
     <div
-      class="order-2 mt-custom-s-m col-span-12 col-end-13 flex justify-between items-end gap-x-custom-s-m gap-y-custom-s-m max-md:mt-0 max-lg:grid max-lg:grid-cols-2 max-lg:grid-rows-2">
+      class="w-full max-w-600 px-custom-l-xl mb-custom-l-m flex gap-custom-2xl-3xl max-lg:gap-x-custom-xs max-lg:gap-y-custom-l-m max-lg:mx-custom-s max-lg:grid max-lg:grid-cols-2 max-lg:grid-rows-2">
       <div
-        class="order-4 flex justify-center items-center max-lg:col-start-2 max-lg:col-end-3 max-lg:row-start-2 max-lg:row-end-3">
+        class="order-4 flex-1 aspect-square flex items-end justify-center max-lg:w-3/4 max-lg:col-start-2 max-lg:col-end-3 max-lg:row-start-2 max-lg:row-end-3">
         <Image
-          class="thing thing-1 h-auto w-72 max-sm:w-48"
+          class="thing thing-1 h-auto w-full"
           src={trashBin}
           priority
           alt="Three mix-colored trash-bins made from recycled plastic sheet"
         />
       </div>
       <div
-        class="order-3 flex justify-center items-center max-lg:col-start-1 max-lg:col-end-2 max-lg:row-start-2 max-lg:row-end-3">
+        class="order-3 flex-1 aspect-square flex items-end justify-center max-lg:w-3/4 max-lg:col-start-1 max-lg:col-end-2 max-lg:row-start-2 max-lg:row-end-3">
         <Image
-          class="thing thing-2 h-auto w-32 max-sm:w-22"
+          class="thing thing-2 h-4/5 w-auto"
           src={greenStool}
           priority
           alt="A green-colored stool made from recycled plastic sheet"
         />
       </div>
       <div
-        class="order-2 flex justify-center items-center max-lg:col-start-2 max-lg:col-end-3 max-lg:row-start-1 max-lg:row-end-2">
+        class="order-2 flex-1 aspect-square flex items-end justify-center max-lg:w-3/4 max-lg:col-start-2 max-lg:col-end-3 max-lg:row-start-1 max-lg:row-end-2">
         <Image
-          class="thing thing-3 h-auto w-28 max-sm:w-18"
+          class="thing thing-3 h-1/2 w-auto"
           src={hexTrophy}
           priority
           alt="A blue-colored trophy made from recycled plastic sheet"
         />
       </div>
       <div
-        class="order-1 flex justify-center items-center max-lg:col-start-1 max-lg:col-end-2 max-lg:row-start-1 max-lg:row-end-2">
+        class="order-1 flex-1 aspect-square flex items-end justify-center max-lg:w-3/4 max-lg:col-start-1 max-lg:col-end-2 max-lg:row-start-1 max-lg:row-end-2">
         <Image
-          class="thing thing-4 h-auto w-72 max-sm:w-48"
+          class="thing thing-4 h-full w-auto"
           src={orangeSqTable}
           priority
           alt="An orange-colored square table made from recycled plastic sheet"
         />
       </div>
     </div>
-  </div>
-  <div
-    class="tag w-full absolute bottom-0 pt-custom-s pb-custom-2xs flex flex-col items-center">
     <h1
       class="w-full whitespace-nowrap text-center font-display text-[clamp(2.7rem,11vw,24rem)] text-green">
       #crafted4purpose

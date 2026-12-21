@@ -162,8 +162,8 @@ export default function Navigation({ logoImage }: Prop) {
   }, [isMenuOpen]);
 
   return (
-    <header className="main-navigation fixed inset-x-0 top-0 z-50 section py-custom-xs-s">
-      <div className="mx-custom-l-m flex justify-between items-center max-md:mx-6 max-xl:mx-10">
+    <header className="main-navigation fixed place-self-center inset-x-0 top-0 z-50 section py-custom-xs-s">
+      <div className="max-w-600 mx-auto px-custom-l-xl flex justify-between items-center max-xl:px-0 max-md:mx-6 max-xl:mx-10">
         <a href={homeButton.href}>
           <img src={logoImage.src} alt={logoImage.alt} className="w-auto" />
         </a>
