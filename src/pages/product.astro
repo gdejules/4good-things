@@ -11,6 +11,7 @@ import {
 import heroProducts from "../assets/product-page/hero-products .jpeg";
 import justStool from "./../assets/just-stool.jpeg";
 import lowTable from "../assets/product-page/low-table.jpg";
+import blueStools from "../assets/product-page/ocean-blue-stools.jpg";
 
 import { getCollection } from "astro:content";
 import ProductCard from "../components/ProductCard.astro";
@@ -75,9 +76,9 @@ const downloadButton = {
       </div>
     </div>
   </section>
-  <section id="product-list" class="section py-custom-3xl bg-soft-sand">
+  <section id="product-list" class="section py-custom-3xl bg-warm-alabaster">
     <div
-      class="max-w-6xl mx-auto flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
+      class="max-w-340 mx-auto flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
       <div class="flex flex-col justify-between gap-custom-s">
         <h2
           class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
@@ -113,32 +114,21 @@ const downloadButton = {
       </div>
     </div>
   </section>
-  <section id="marketplace-banner" class="section">
-    <div
-      class="relative max-w-4xl aspect-video mx-auto my-custom-3xl flex flex-col justify-center items-center rounded-2xl overflow-clip shadow-tl-solid-green max-md:mx-6 max-xl:mx-10">
-      <div class="w-full h-auto aspect-video overflow-clip flex-none flex">
-        <Image
-          class="w-1/2 h-full object-cover"
-          src={justStool}
-          alt="signature stool with white and blue color"
-        />
-        <Image
-          class="w-1/2 h-full object-cover"
-          src={lowTable}
-          alt="a red low square table"
-        />
-      </div>
+  <section
+    id="marketplace-banner"
+    class="w-full h-60 max-md:pl-6 max-xl:pl-10 bg-[#f1e9d2]">
+    <div class="w-full h-full flex items-center overflow-clip">
       <div
-        class="w-full max-h-min shrink-0 py-custom-s-m px-custom-l-xl flex gap-custom-m items-center bg-forest-shadow max-md:flex-col">
-        <div class="flex-1 flex flex-col gap-custom-s">
+        class="w-7/10 h-full flex flex-col gap-custom-m-l py-custom-m-l px-custom-l-xl justify-center items-start max-md:w-6/10 max-md:px-0 max-md:py-2">
+        <div class="flex flex-col gap-custom-s">
           <h2
-            class="text-heading-medium max-w-text-heading-large text-pure-white max-md:text-center">
-            we are shipping worlwide
+            class="text-heading-medium max-w-text-heading-medium text-green max-md:text-heading-small max-md:max-w-text-heading-small">
+            we are shipping <span class="text-honey">worlwide!</span>
           </h2>
           <span
-            class="font-body text-body-normal max-w-text-body-normal font-normal text-cream max-md:text-center"
-            >Visit our marketplace site for purchase outside of Indonesia.</span
-          >
+            class="font-body text-body-normal max-w-text-body-normal font-normal text-deep-pine-charcoal max-md:text-body-small max-md:max-w-text-body-small"
+            >Visit our marketplace site for purchase outside of Indonesia.
+          </span>
         </div>
         <ExternalLink
           client:load
@@ -149,9 +139,16 @@ const downloadButton = {
           {marketplaceButton.children}
         </ExternalLink>
       </div>
+      <Image
+        class="w-3/10 h-auto object-cover max-md:w-4/10"
+        src={blueStools}
+        alt="stack of signature stools with ocean blue color"
+      />
     </div>
   </section>
-  <section id="product-colors" class="section py-custom-3xl bg-soft-sand">
+  <section
+    id="product-colors"
+    class="w-full h-full py-custom-3xl bg-warm-alabaster">
     <div class="wrapper grid-rows-1 auto-rows-auto">
       <div class="col-span-12 row-end-2 flex flex-col gap-custom-xs-s">
         <h2
