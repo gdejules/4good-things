@@ -70,15 +70,17 @@ export default function OurValues({
 
       <div className="py-custom-s-m w-full">
         {activeTab === "crafted" && (
-          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:flex max-md:flex-col max-md:items-center">
+          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-xl items-start justify-center max-md:flex max-md:flex-col max-md:items-center">
             <div className="col-span-6 col-end-10 row-span-1 row-end-2 font-body font-bold text-body-normal max-w-text-body-normal text-center text-deep-pine-charcoal">
-              Every product is developed with thoughtful design, efficient process to minimize waste, and long-term value in mind.
+              Every product is developed with thoughtful design, efficient
+              process to minimize waste, and long-term value in mind.
             </div>
-            <div className="col-span-6 col-end-7 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-7 row-end-3 flex gap-custom-s max-md:items-center max-lg:flex-col">
               <img
                 src={craftedOne.src}
                 alt={craftedOne.alt}
-                className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
+                loading="lazy"
+                className="flex lg:w-full lg:h-auto w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
                 <span className="font-body font-bold text-body-large text-green">
@@ -91,11 +93,12 @@ export default function OurValues({
                 </span>
               </div>
             </div>
-            <div className="col-span-6 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-lg:flex-col">
               <img
                 src={craftedTwo.src}
                 alt={craftedTwo.alt}
-                className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
+                loading="lazy"
+                className="flex lg:w-full lg:h-auto w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
                 <span className="font-body font-bold text-body-large text-green">
@@ -113,7 +116,7 @@ export default function OurValues({
         )}
 
         {activeTab === "pillars" && (
-          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-sm:grid-cols-2">
+          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-xl items-start justify-center max-sm:grid-cols-2">
             <div className="col-span-6 col-end-10 row-span-1 row-end-2 font-body font-bold text-body-normal max-w-text-body-normal text-center text-deep-pine-charcoal max-md:col-span-12 max-sm:col-span-2 max-sm:row-end-2">
               Our missions are based on these four sustainability pillars.
             </div>
@@ -122,11 +125,12 @@ export default function OurValues({
                 key={image.src}
                 className="col-span-3 row-span-1 row-end-3 flex flex-col gap-custom-s max-sm:col-span-1 max-sm:row-span-1">
                 <img
-                  className="max-w-fit aspect-square object-cover object-center rounded-xl mx-custom-s"
+                  className="aspect-square object-cover object-center rounded-xl"
                   src={image.src}
                   alt={image.alt}
+                  loading="lazy"
                 />
-                <span className="font-body font-normal text-body-small max-w-text-body-small text-deep-pine-charcoal">
+                <span className="font-body font-normal text-body-normal max-w-text-body-normal text-muted-moss max-md:text-body-small max-md:max-w-text-body-small text-justify max-lg:break-all">
                   {content}
                 </span>
               </div>
@@ -135,15 +139,17 @@ export default function OurValues({
         )}
 
         {activeTab === "purpose" && (
-          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-l items-start justify-center max-md:flex max-md:flex-col max-md:items-center">
+          <div className="grid grid-cols-12 auto-rows-auto gap-x-custom-m-l gap-y-custom-xl items-start justify-center max-md:flex max-md:flex-col max-md:items-center">
             <div className="col-span-6 col-end-10 row-span-1 row-end-2 font-body font-bold text-body-normal max-w-text-body-normal text-center text-deep-pine-charcoal">
-              Every product is contributing small impact towards the problem we have stated.
+              Every product is contributing small impact towards the problem we
+              have stated.
             </div>
-            <div className="col-span-6 col-end-7 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-7 row-end-3 flex gap-custom-s max-md:items-center max-lg:flex-col">
               <img
                 src={purposeOne.src}
                 alt={purposeOne.alt}
-                className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
+                loading="lazy"
+                className="flex lg:w-full lg:h-auto w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
                 <span className="font-body font-bold text-body-large text-green">
@@ -156,11 +162,12 @@ export default function OurValues({
                 </span>
               </div>
             </div>
-            <div className="col-span-6 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-sm:flex-col">
+            <div className="col-span-6 col-end-13 row-end-3 flex gap-custom-s max-md:items-center max-lg:flex-col">
               <img
                 src={purposeTwo.src}
                 alt={purposeTwo.alt}
-                className="w-40 h-40 aspect-square object-cover object-center rounded-xl"
+                loading="lazy"
+                className="flex lg:w-full lg:h-auto w-40 h-40 aspect-square object-cover object-center rounded-xl"
               />
               <div className="flex flex-col gap-custom-2xs">
                 <span className="font-body font-bold text-body-large text-green">

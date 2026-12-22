@@ -56,23 +56,28 @@ const optimizedBg = await getImage({
 });
 
 const craftedOne = {
-  src: (await getImage({ src: alohaPlasticSort })).src,
-  alt: "plastic sorting",
+  src: (await getImage({ src: alohaPlasticSort, format: "avif", quality: 90 }))
+    .src,
+  alt: "plastic sorting activity",
 };
 
 const craftedTwo = {
-  src: (await getImage({ src: alohaPlasticShreds })).src,
+  src: (
+    await getImage({ src: alohaPlasticShreds, format: "avif", quality: 90 })
+  ).src,
   alt: "plastic shreds ready for processing",
 };
 
-const purposeOne: { src: string; alt: string } = {
-  src: (await getImage({ src: alohaTableDisplayTwo })).src,
-  alt: "aloha table display made from recycled plastic",
+const purposeOne = {
+  src: (
+    await getImage({ src: alohaTableDisplayTwo, format: "avif", quality: 90 })
+  ).src,
+  alt: "aloha table display made from recycled plastic sheet",
 };
 
 const purposeTwo = {
-  src: (await getImage({ src: alohaStaffs })).src,
-  alt: "a group of people take a picture together with sorted thrash",
+  src: (await getImage({ src: alohaStaffs, format: "avif", quality: 90 })).src,
+  alt: "aloha team with the sorted pile of thrash",
 };
 
 // Wrap optimized images with alt text for component props
@@ -82,7 +87,7 @@ const sdgImagesOptimized: Array<{
 }> = [
   {
     image: {
-      src: (await getImage({ src: sdgFirst })).src,
+      src: (await getImage({ src: sdgFirst, format: "avif", quality: 90 })).src,
       alt: "fourteenth pillar of sustainable development goals",
     },
     content:
@@ -90,21 +95,23 @@ const sdgImagesOptimized: Array<{
   },
   {
     image: {
-      src: (await getImage({ src: sdgSecond })).src,
+      src: (await getImage({ src: sdgSecond, format: "avif", quality: 90 }))
+        .src,
       alt: "fifteenth pillar of sustainable development goals",
     },
     content: "Reducing the plastic waste dumped to the landfills.",
   },
   {
     image: {
-      src: (await getImage({ src: sdgThird })).src,
+      src: (await getImage({ src: sdgThird, format: "avif", quality: 90 })).src,
       alt: "twelveth pillar of sustainable development goals",
     },
     content: "Educate people to be responsible with their plastic consumption.",
   },
   {
     image: {
-      src: (await getImage({ src: sdgFourth })).src,
+      src: (await getImage({ src: sdgFourth, format: "avif", quality: 90 }))
+        .src,
       alt: "eighth pillar of sustainable development goals",
     },
     content:
@@ -235,7 +242,8 @@ const rLadder = [
   </section>
   <section id="about-principles" class="section bg-forest-shadow">
     <div class="wrapper auto-rows-auto py-custom-3xl">
-      <div class="col-span-12 flex flex-col gap-custom-xs py-custom-s-m">
+      <div
+        class="col-span-12 flex flex-col items-center gap-custom-xs py-custom-s-m">
         <h2
           class="principle font-body font-medium text-body-large uppercase text-cream text-center">
           Our principles
@@ -252,7 +260,7 @@ const rLadder = [
           {
             circular.map(({ image, alt }) => (
               <div class="slide-circular absolute inset-0 opacity-0 invisible">
-                <Image class="" src={image} alt={alt} />
+                <Image class="" src={image} alt={alt} loading="lazy" />
               </div>
             ))
           }
@@ -299,9 +307,10 @@ const rLadder = [
             rLadder.map(({ image, alt }) => (
               <div class="slide-ladder absolute inset-0 opacity-0 invisible">
                 <Image
-                  class="h-full w-full object-contain"
+                  class="h-9/10 w-auto object-contain absolute place-self-center inset-y-0"
                   src={image}
                   alt={alt}
+                  loading="lazy"
                 />
               </div>
             ))
@@ -312,7 +321,8 @@ const rLadder = [
   </section>
   <section id="about-values" class="section bg-soft-sand">
     <div class="wrapper auto-rows-auto py-custom-3xl">
-      <div class="col-span-12 flex flex-col gap-custom-xs py-custom-s-m">
+      <div
+        class="col-span-12 flex flex-col items-center gap-custom-xs py-custom-s-m">
         <h2
           class="principle font-body font-medium text-body-large uppercase text-muted-moss text-center">
           Our values
