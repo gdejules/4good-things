@@ -78,7 +78,7 @@ const downloadButton = {
   </section>
   <section id="product-list" class="section py-custom-3xl bg-warm-alabaster">
     <div
-      class="max-w-340 mx-auto flex flex-col gap-custom-l-xl max-md:mx-6 max-xl:mx-10">
+      class="max-w-340 mx-auto flex flex-col gap-custom-l-xl max-[1360px]:xl:px-10 max-md:mx-6 max-xl:mx-10">
       <div class="flex flex-col justify-between gap-custom-s">
         <h2
           class="text-heading-medium max-w-text-heading-medium text-deep-pine-charcoal">
@@ -116,10 +116,11 @@ const downloadButton = {
   </section>
   <section
     id="marketplace-banner"
-    class="w-full h-60 max-md:pl-6 max-xl:pl-10 bg-[#f1e9d2]">
-    <div class="w-full h-full flex items-center overflow-clip">
+    class="w-full h-max max-md:pl-6 max-xl:pl-10 bg-[#f1e9d2]">
+    <div
+      class="h-80 w-auto aspect-4/1 mx-auto flex items-center overflow-clip max-lg:aspect-auto max-lg:h-60">
       <div
-        class="w-7/10 h-full flex flex-col gap-custom-m-l py-custom-m-l px-custom-l-xl justify-center items-start max-md:w-6/10 max-md:px-0 max-md:py-2">
+        class="w-7/10 h-full flex flex-col gap-custom-m-l py-custom-m-l px-custom-l-xl justify-center items-start max-xl:w-6/10 max-lg:px-0 max-lg:py-2">
         <div class="flex flex-col gap-custom-s">
           <h2
             class="text-heading-medium max-w-text-heading-medium text-green max-md:text-heading-small max-md:max-w-text-heading-small">
@@ -140,7 +141,7 @@ const downloadButton = {
         </ExternalLink>
       </div>
       <Image
-        class="w-3/10 h-auto object-cover max-md:w-4/10"
+        class="w-3/10 h-auto object-cover max-xl:w-4/10"
         src={blueStools}
         alt="stack of signature stools with ocean blue color"
       />
