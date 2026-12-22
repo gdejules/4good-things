@@ -1,5 +1,5 @@
 // src/content/config.ts
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -60,6 +60,7 @@ const projects = defineCollection({
           alt: z.string(),
         }),
       ),
+      relatedProducts: z.array(reference("products")).optional(),
       featured: z.boolean().default(false),
     }),
 });

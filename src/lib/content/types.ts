@@ -37,6 +37,7 @@ export interface Project {
   recycledWeight: string;
   description: string;
   images: ImageAsset[];
+  relatedProducts?: Product[];
   featured: boolean;
 }
 
