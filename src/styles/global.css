@@ -12,7 +12,7 @@
   --spacing-text-body-small: 75ch;
 
   --text-body-normal: clamp(1rem, 0.9489rem + 0.2273vw, 1.125rem);
-  --text-body-normal--line-height: 1.5;
+  --text-body-normal--line-height: 1.7;
   --spacing-text-body-normal: 70ch;
 
   --text-body-large: clamp(1.2rem, 1.0774rem + 0.5448vw, 1.4996rem);
@@ -112,7 +112,7 @@
   }
 
   p {
-    @apply font-body text-body-normal;
+    @apply font-body font-normal text-body-normal tracking-wide;
   }
 }
 

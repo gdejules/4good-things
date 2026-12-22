@@ -31,29 +31,29 @@ const { Content } = await render(project.entry);
   <div class="py-custom-l flex flex-col gap-custom-m">
     <div class="flex gap-custom-l max-sm:justify-between">
       <div class="flex-1 flex flex-col gap-custom-3xs">
-        <span
-          class="font-body text-body-small uppercase text-muted-moss tracking-wider"
-          >Impact</span
-        >
-        <div
+        <p
+          class="font-body font-medium text-body-small uppercase text-muted-moss tracking-widest">
+          Impact
+        </p>
+        <p
           class="font-body text-body-normal font-bold text-green tracking-wide">
           {`${project.recycledWeight} of plastic recycled`}
-        </div>
+        </p>
       </div>
       <div class="flex-1 flex flex-col gap-custom-3xs">
-        <span
-          class="font-body text-body-small uppercase text-muted-moss tracking-wider"
-          >Material</span
-        >
-        <div
+        <p
+          class="font-body font-medium text-body-small uppercase text-muted-moss tracking-widest">
+          Material
+        </p>
+        <p
           class="font-body text-body-normal font-bold text-muted-moss tracking-wide">
           {`${project.materialSource}`}
-        </div>
+        </p>
       </div>
     </div>
     <div
-      class="px-custom-m py-custom-xs bg-soft-sand rounded-lg font-body text-body-normal text-deep-pine-charcoal">
-      {project.description}
+      class="px-custom-m py-custom-xs bg-soft-sand rounded-lg text-deep-pine-charcoal shadow-tl-solid-green">
+      <p>{project.description}</p>
     </div>
   </div>
   <Content />
