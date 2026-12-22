@@ -9,9 +9,8 @@ import { useEffect, useState } from "react";
 import { disableBodyScroll, enableBodyScroll } from "body-scroll-lock-upgrade";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/all";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
 const homeButton = {
   children: "",
@@ -92,39 +91,47 @@ export default function Navigation({ logoImage }: Prop) {
         navigation.classList.toggle("backdrop-blur-sm", !atTop);
       };
 
+      let lastScrollY = window.scrollY;
+      let isVisible = true;
+
+      gsap.set(navigation, { top: 0 });
       updateScrollState(window.scrollY <= 1);
 
-      const showAnim = gsap
-        .fromTo(
-          navigation,
-          isMobile ? { top: -navigation.offsetHeight } : { yPercent: -100 },
-          {
-            ...(isMobile ? { top: 0 } : { yPercent: 0 }),
-            paused: true,
-            duration: 0.2,
-          },
-        )
-        .progress(1);
+      const setVisible = (visible: boolean) => {
+        if (visible === isVisible) return;
 
-      const scrollTrigger = ScrollTrigger.create({
-        trigger: document.documentElement,
-        start: "top top",
-        end: "max",
-        // markers: true,
-        onUpdate: (self) => {
-          updateScrollState(self.scroll() <= 1);
+        isVisible = visible;
+        gsap.to(navigation, {
+          top: visible ? 0 : -navigation.offsetHeight,
+          duration: 0.2,
+          ease: "power2.out",
+          overwrite: true,
+        });
+      };
 
-          self.direction === -1 ? showAnim.play() : showAnim.reverse();
-        },
-      });
+      const handleScroll = () => {
+        const scrollY = window.scrollY;
+        const scrollDelta = scrollY - lastScrollY;
 
-      requestAnimationFrame(() => {
-        updateScrollState(window.scrollY <= 1);
-        scrollTrigger.refresh();
-        updateScrollState(window.scrollY <= 1);
-      });
+        updateScrollState(scrollY <= 1);
+
+        if (scrollY <= 1 || scrollDelta < 0) {
+          setVisible(true);
+        } else if (scrollDelta > 8) {
+          setVisible(false);
+        }
+
+        lastScrollY = scrollY;
+      };
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      return () => {
+        window.removeEventListener("scroll", handleScroll);
+        gsap.killTweensOf(navigation);
+      };
     },
-    { dependencies: [isMobile], revertOnUpdate: true },
+    { dependencies: [] },
   );
 
   useEffect(() => {
