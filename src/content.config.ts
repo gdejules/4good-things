@@ -79,6 +79,7 @@ const colors = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      order: z.number(),
       textureImage: z.object({
         src: image(),
         alt: z.string(),

@@ -49,6 +49,7 @@ export interface Stat {
 
 export interface ColorSwatch {
   name: string;
+  order: number;
   hex?: string;
   textureImage: ImageAsset;
   available: boolean;
