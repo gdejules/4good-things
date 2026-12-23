@@ -76,7 +76,9 @@ const allProductsButton = {
 ---
 
 <BaseLayout>
-  <section id="product-detail" class="section bg-warm-alabaster">
+  <section
+    id="product-detail"
+    class="section py-custom-2xl-3xl bg-warm-alabaster">
     <div class="wrapper pt-custom-l">
       <nav
         class="col-span-12 flex gap-custom-s font-body text-body-small uppercase tracking-widest"
@@ -151,7 +153,7 @@ const allProductsButton = {
       </div>
 
       <div
-        class="col-start-8 col-span-5 flex flex-col gap-custom-m gap-max-lg:col-span-1">
+        class="col-start-8 col-span-5 flex flex-col gap-custom-m max-lg:col-span-1">
         <div class="flex flex-col gap-custom-xs">
           <span
             class="text-muted-moss font-body text-body-normal font-normal uppercase tracking-wider"
@@ -164,6 +166,49 @@ const allProductsButton = {
             >{formatPrice(product.price)}</span
           >
           <div
+            class="flex flex-col gap-custom-s my-custom-xs max-md:col-span-1">
+            {
+              colorVariants.length > 0 && (
+                <div class="flex flex-col gap-custom-xs">
+                  <p class="font-body font-medium text-body-normal text-deep-pine-charcoal">
+                    Color:{" "}
+                    <span data-selected-color>
+                      {colorVariants[0].color.data.name}
+                    </span>
+                  </p>
+                  <div
+                    class="flex flex-wrap gap-custom-s"
+                    role="group"
+                    aria-label="Select product color">
+                    {colorVariants.map((variant, index) => (
+                      <button
+                        type="button"
+                        class:list={[
+                          "h-10 w-10 overflow-hidden rounded-full ring-2 transition-all",
+                          index === 0
+                            ? "ring-green"
+                            : "ring-green/20 shadow-tl-solid-green",
+                        ]}
+                        data-color-variant={index}
+                        data-color-name={variant.color.data.name}
+                        aria-label={`Select ${variant.color.data.name}`}
+                        aria-pressed={index === 0 ? "true" : "false"}>
+                        <Image
+                          src={variant.color.data.textureImage.src}
+                          alt=""
+                          width={80}
+                          height={80}
+                          format="webp"
+                          class="h-full w-full object-cover cursor-pointer"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )
+            }
+          </div>
+          <div
             class="py-custom-xs px-custom-s border-l-4 border-green font-body text-body-normal font-normal text-deep-pine-charcoal">
             {product.shortDescription}
           </div>
@@ -171,46 +216,6 @@ const allProductsButton = {
         <div
           class="text-deep-pine-charcoal font-body text-body-normal max-w-text-body-normal font-normal">
           {product.description}
-        </div>
-        <div class="col-span-5 flex flex-col gap-custom-s max-md:col-span-1">
-          {
-            colorVariants.length > 0 && (
-              <div class="flex flex-col gap-custom-xs">
-                <p class="font-body font-medium text-body-normal text-deep-pine-charcoal">
-                  Color:{" "}
-                  <span data-selected-color>
-                    {colorVariants[0].color.data.name}
-                  </span>
-                </p>
-                <div
-                  class="flex flex-wrap gap-custom-s"
-                  role="group"
-                  aria-label="Select product color">
-                  {colorVariants.map((variant, index) => (
-                    <button
-                      type="button"
-                      class:list={[
-                        "h-10 w-10 overflow-hidden rounded-full border-2 border-transparent ring-2 transition-all",
-                        index === 0 ? "ring-green" : "ring-gray-200",
-                      ]}
-                      data-color-variant={index}
-                      data-color-name={variant.color.data.name}
-                      aria-label={`Select ${variant.color.data.name}`}
-                      aria-pressed={index === 0 ? "true" : "false"}>
-                      <Image
-                        src={variant.color.data.textureImage.src}
-                        alt=""
-                        width={80}
-                        height={80}
-                        format="webp"
-                        class="h-full w-full object-cover cursor-pointer"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )
-          }
         </div>
         <div class="flex gap-custom-m">
           <div class="flex-1 flex flex-col gap-custom-xs">
@@ -244,7 +249,8 @@ const allProductsButton = {
             </ul>
           </div>
         </div>
-        <div class="flex-1 flex flex-col gap-custom-xs">
+        <div
+          class="flex-1 my-custom-s flex flex-col gap-custom-xs py-custom-s border-t border-b border-green/20">
           <div
             class="text-muted-moss font-body text-body-normal font-medium tracking-wider uppercase">
             Additional Information
@@ -259,15 +265,17 @@ const allProductsButton = {
             </li>
           </ul>
         </div>
-        <SocialButton
-          client:load
-          sharer={contactButton.sharer}
-          type={contactButton.type}
-          active={contactButton.active}
-          size={contactButton.size}
-          className="nav">
-          {contactButton.children}
-        </SocialButton>
+        <div class="w-full flex justify-center">
+          <SocialButton
+            client:load
+            sharer={contactButton.sharer}
+            type={contactButton.type}
+            active={contactButton.active}
+            size={contactButton.size}
+            className="nav">
+            {contactButton.children}
+          </SocialButton>
+        </div>
         <span
           class="text-muted-moss font-body text-body-small font-normal uppercase tracking-wide"
           >contact us for more information and direct order.</span
@@ -356,7 +364,8 @@ const allProductsButton = {
               const selected =
                 colorButton.dataset.colorVariant === activeVariant;
               colorButton.classList.toggle("ring-green", selected);
-              colorButton.classList.toggle("ring-gray-200", !selected);
+              colorButton.classList.toggle("shadow-tl-solid-green", !selected);
+              colorButton.classList.toggle("ring-green/20", !selected);
               colorButton.setAttribute(
                 "aria-pressed",
                 selected ? "true" : "false",
