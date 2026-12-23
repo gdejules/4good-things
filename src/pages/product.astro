@@ -56,21 +56,23 @@ const downloadButton = {
 <BaseLayout>
   <section
     id="project-header"
-    class="section top-0"
+    class="section relative top-0 lg:h-[40vh] h-[60vh]"
     style={`background-image: url('${optimizeHeaderImage.src}');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: 50% 70%;`}>
-    <div class="bg-soft-sand/35">
-      <div class="wrapper grid-rows-3 row-auto py-custom-xl pt-28">
+    <div
+      class="z-10 absolute inset-0 bg-linear-to-b from-warm-alabaster/10 via-warm-alabaster/48 to-warm-alabaster">
+      <div
+        class="wrapper absolute bottom-0 inset-x-0 z-50 grid-rows-3 row-auto py-custom-xl pt-28">
         <h1
           class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-deep-pine-charcoal">
           Our Products
         </h1>
         <div
-          class="col-span-6 col-end-13 row-span-1 row-end-4 flex flex-col items-end gap-custom-s">
+          class="col-span-6 col-end-13 row-span-1 row-end-4 flex flex-col items-end gap-custom-s max-md:items-start">
           <p
-            class="font-medium text-body-normal max-w-text-body-normal text-deep-pine-charcoal">
+            class="font-medium text-body-normal max-w-text-body-normal text-deep-pine-charcoal max-md:text-body-small max-md:max-w-text-body-small">
             Our products are designed and produced efficiently, with less waste,
             and easy to assemble, guided by principle that it should be useful
             and meaningful. Explore our products below or download our latest
@@ -87,7 +89,7 @@ const downloadButton = {
       </div>
     </div>
   </section>
-  <section id="product-list" class="section py-custom-3xl bg-warm-alabaster">
+  <section id="product-list" class="section py-custom-xl-2xl bg-warm-alabaster">
     <div
       class="max-w-340 mx-auto flex flex-col gap-custom-l-xl max-[1360px]:xl:px-10 max-md:mx-6 max-xl:mx-10">
       <div class="flex flex-col justify-between gap-custom-s">
