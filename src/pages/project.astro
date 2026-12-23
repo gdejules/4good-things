@@ -50,18 +50,21 @@ const downloadButton = {
 <BaseLayout>
   <section
     id="project-header"
-    class="section bg-warm-alabaster"
+    class="section relative top-0 lg:h-[50vh] h-[60vh]"
     style={`background-image: url('${optimizedHeaderBg.src}');
-background-size: cover;`}>
+background-size: cover;
+background-repeat: no-repeat;
+    background-position: 50% 70%;`}>
     <div
-      class="bg-linear-to-b from-transparent via-transparent to-forest-shadow">
-      <div class="wrapper grid-rows-3 row-auto py-custom-xl">
+      class="z-10 absolute inset-0 bg-linear-to-b from-soft-sand/10 via-soft-sand/48 to-soft-sand">
+      <div
+        class="wrapper absolute bottom-0 inset-x-0 z-50 grid-rows-3 row-auto py-custom-xl">
         <h1
-          class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-pure-white">
+          class="col-span-4 col-start-1 row-span-1 row-end-4 text-heading-large max-w-text-heading-large text-deep-pine-charcoal max-md:text-heading-medium">
           Our Projects
         </h1>
         <p
-          class="col-span-6 col-end-13 row-span-1 row-end-4 text-body-normal max-w-text-body-normal text-pure-white">
+          class="col-span-6 col-end-13 row-span-1 row-end-4 text-body-normal max-w-text-body-normal text-deep-pine-charcoal max-md:text-body-small max-md:max-w-text-body-small">
           We actively collaborating with brands and institutions to inspire
           environmental and sustainable practices. Our projects also can be
           tailored based on your needs to bring more impacts for your
