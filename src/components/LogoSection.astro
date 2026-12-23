@@ -374,7 +374,6 @@ const clientLogosBottom: LogoItem[] = [
   { src: optFlavor.src, alt: "Flavor logo" },
   { src: optGrandGalaxy.src, alt: "Grand Galaxy Park logo" },
   { src: optGMNI.src, alt: "GMNI logo" },
-  { src: optJazzKebun.src, alt: "Jazz di Kebun logo" },
   { src: optKalbe.src, alt: "Kalbe Farma logo" },
   { src: optKemlu.src, alt: "Kemlu logo" },
   { src: optKLH.src, alt: "Kementerian Lingkungan Hidup logo" },
@@ -398,7 +397,7 @@ const clientLogosBottom: LogoItem[] = [
   </h2>
   <div style={{ height: "240px", position: "relative", overflow: "hidden" }}>
     <LogoLoop
-      logos={clientLogosTop}
+      logos={clientLogosTop.sort(() => Math.random() - 0.5)}
       speed={130}
       direction="left"
       logoHeight={100}
@@ -411,7 +410,7 @@ const clientLogosBottom: LogoItem[] = [
       client:visible
     />
     <LogoLoop
-      logos={clientLogosBottom}
+      logos={clientLogosBottom.sort(() => Math.random() - 0.5)}
       speed={130}
       direction="right"
       logoHeight={100}
