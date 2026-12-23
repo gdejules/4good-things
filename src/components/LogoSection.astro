@@ -2,30 +2,60 @@
 import LogoLoop, { type LogoItem } from "./LogoLoop";
 import { getImage } from "astro:assets";
 
-import aloha from "../assets/companies/aloha.png";
-import ashta from "../assets/companies/ashta.png";
-import asri from "../assets/companies/asri.png";
-import bbraun from "../assets/companies/bbraun.png";
-import cafeBrasserie from "../assets/companies/cafe-brasserie.png";
-import fhi from "../assets/companies/fhi.png";
+import ahm from "../assets/companies/ahm-adj.png";
+import aloha from "../assets/companies/aloha-adj.png";
+import ashta from "../assets/companies/ashta-adj.png";
+import asri from "../assets/companies/asri-navy-adj.png";
+import bbraun from "../assets/companies/bbraun-adj.png";
+import bindo from "../assets/companies/bi-adj.png";
+import boolet from "../assets/companies/boolet-adj.png";
+import bsj from "../assets/companies/bsj-adj.png";
+import cafeBrasserie from "../assets/companies/cafe-brasserie-adj.png";
+import eiger from "../assets/companies/eiger-adj.png";
+import fhi from "../assets/companies/fhi-adj.png";
+import flavor from "../assets/companies/flavor-adj.png";
 import fourSeasons from "../assets/companies/four-seasons.png";
-import grandGalaxy from "../assets/companies/grand-galaxy-park.png";
+import frank from "../assets/companies/frank-adj.png";
+import grandGalaxy from "../assets/companies/galaxy-adj.png";
+import gmni from "../assets/companies/gmni-adj.png";
+import hanhwa from "../assets/companies/hanhwa-adj.png";
 import heineken from "../assets/companies/heineken.png";
-import ikea from "../assets/companies/ikea.png";
-import jazzKebun from "../assets/companies/jazz-kebun.png";
+import idw from "../assets/companies/idw-adj.png";
+import ikea from "../assets/companies/ikea-adj.png";
+import jazzKebun from "../assets/companies/jazz-kebun-adj.png";
 import junglePadel from "../assets/companies/jungle-padel.png";
-import kalbeFarma from "../assets/companies/kalbe-farma.png";
-import mazda from "../assets/companies/mazda.png";
-import moi from "../assets/companies/moi.png";
-import panorama from "../assets/companies/panorama-media.png";
-import permata from "../assets/companies/permata-bank.png";
-import petronas from "../assets/companies/petronas-hozontal.png";
+import kalbeFarma from "../assets/companies/kalbe-adj.png";
+import kemlu from "../assets/companies/kemlu-adj.png";
+import klh from "../assets/companies/klh-adj.png";
+import kompas from "../assets/companies/kompas-adj.png";
+import kumara from "../assets/companies/kumara-adj.png";
+import lestari from "../assets/companies/lestari-adj.png";
+import lolypoly from "../assets/companies/lolypoly-adj.png";
+import mazda from "../assets/companies/mazda-adj.png";
+import moi from "../assets/companies/moi-adj.png";
+import nuanu from "../assets/companies/nuanu-adj.png";
+import panorama from "../assets/companies/panorama-adj.png";
+import permata from "../assets/companies/permata-adj.png";
+import petronas from "../assets/companies/petronas-horizontal-adj.png";
+import pln from "../assets/companies/pln-adj.png";
 import prasetiyaMulya from "../assets/companies/prasetiya-mulya.png";
-import qnb from "../assets/companies/qnb.png";
+import propak from "../assets/companies/propak-adj.png";
+import qnb from "../assets/companies/qnb-adj.png";
+import remix from "../assets/companies/remix-adj.png";
 import samsonite from "../assets/companies/samsonite.png";
-import whiley from "../assets/companies/whiley.png";
+import santa from "../assets/companies/santa-ursula-adj.png";
+import sunsetKebun from "../assets/companies/sunset-kebun-adj.png";
+import sunsetPantai from "../assets/companies/sunset-pantai-adj.png";
+import wahu from "../assets/companies/wahu-adj.png";
+import whiley from "../assets/companies/whiley-adj.png";
 import xlsmart from "../assets/companies/xlsmart.png";
 
+const optAHM = await getImage({
+  src: ahm,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optAloha = await getImage({
   src: aloha,
   format: "webp",
@@ -50,8 +80,32 @@ const optBraun = await getImage({
   quality: 90,
   width: 1440,
 });
+const optBI = await getImage({
+  src: bindo,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optBoolet = await getImage({
+  src: boolet,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optBSJ = await getImage({
+  src: bsj,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optCafe = await getImage({
   src: cafeBrasserie,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optEiger = await getImage({
+  src: eiger,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -62,8 +116,20 @@ const optFhi = await getImage({
   quality: 90,
   width: 1440,
 });
+const optFlavor = await getImage({
+  src: flavor,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optFourSeasons = await getImage({
   src: fourSeasons,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optFrank = await getImage({
+  src: frank,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -74,8 +140,26 @@ const optGrandGalaxy = await getImage({
   quality: 90,
   width: 1440,
 });
+const optGMNI = await getImage({
+  src: gmni,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optHanhwa = await getImage({
+  src: hanhwa,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optHeineken = await getImage({
   src: heineken,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optIDW = await getImage({
+  src: idw,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -104,6 +188,42 @@ const optKalbe = await getImage({
   quality: 90,
   width: 1440,
 });
+const optKemlu = await getImage({
+  src: kemlu,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optKLH = await getImage({
+  src: klh,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optKompas = await getImage({
+  src: kompas,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optKumara = await getImage({
+  src: kumara,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optLestari = await getImage({
+  src: lestari,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optLolypoly = await getImage({
+  src: lolypoly,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optMazda = await getImage({
   src: mazda,
   format: "webp",
@@ -112,6 +232,12 @@ const optMazda = await getImage({
 });
 const optMoi = await getImage({
   src: moi,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optNuanu = await getImage({
+  src: nuanu,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -134,8 +260,20 @@ const optPetronas = await getImage({
   quality: 90,
   width: 1440,
 });
+const optPLN = await getImage({
+  src: pln,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optPrasmul = await getImage({
   src: prasetiyaMulya,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optPropak = await getImage({
+  src: propak,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -146,8 +284,38 @@ const optQnb = await getImage({
   quality: 90,
   width: 1440,
 });
+const optRemix = await getImage({
+  src: remix,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
 const optSamsonite = await getImage({
   src: samsonite,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optSanta = await getImage({
+  src: santa,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optSunsetKebun = await getImage({
+  src: sunsetKebun,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optSunsetPantai = await getImage({
+  src: sunsetPantai,
+  format: "webp",
+  quality: 90,
+  width: 1440,
+});
+const optWahu = await getImage({
+  src: wahu,
   format: "webp",
   quality: 90,
   width: 1440,
@@ -166,36 +334,60 @@ const optXLSmart = await getImage({
 });
 
 const clientLogosTop: LogoItem[] = [
-  { src: optAstha.src, alt: "ashta district 8 logo" },
-  { src: optFourSeasons.src, alt: "four seasons logo" },
-  { src: optHeineken.src, alt: "heineken logo" },
-  { src: optIkea.src, alt: "ikea logo" },
-  { src: optJungle.src, alt: "jungle padel logo" },
-  { src: optPetronas.src, alt: "petronas logo" },
+  { src: optAstha.src, alt: "Ashta District 8 logo" },
+  { src: optBraun.src, alt: "BBraun logo" },
+  { src: optBoolet.src, alt: "Boolet logo" },
+  { src: optBSJ.src, alt: "British School Jakarta logo" },
+  { src: optFourSeasons.src, alt: "Four Seasons logo" },
+  { src: optFrank.src, alt: "Frank logo" },
+  { src: optHanhwa.src, alt: "Hanhwa logo" },
+  { src: optHeineken.src, alt: "Heineken logo" },
+  { src: optIDW.src, alt: "Indonesia Design Week logo" },
+  { src: optIkea.src, alt: "IKEA logo" },
+  { src: optJazzKebun.src, alt: "Jazz di Kebun logo" },
+  { src: optJungle.src, alt: "Jungle Padel logo" },
+  { src: optKumara.src, alt: "Kumara logo" },
+  { src: optLestari.src, alt: "Lestari logo" },
+  { src: optLolypoly.src, alt: "Loly Poly logo" },
+  { src: optMazda.src, alt: "Mazda logo" },
+  { src: optMoi.src, alt: "MOI logo" },
   {
     src: optPrasmul.src,
-    alt: "universitas prasetiya mulya logo",
+    alt: "Universitas Prasetiya Mulya logo",
   },
-  { src: optSamsonite.src, alt: "samsonite logo" },
-  { src: optXLSmart.src, alt: "xl smart logo" },
+  { src: optRemix.src, alt: "Remix logo" },
+  { src: optSamsonite.src, alt: "Samsonite logo" },
+  { src: optSunsetKebun.src, alt: "Sunset di Kebun logo" },
+  { src: optSunsetPantai.src, alt: "Sunset di Pantai logo" },
+  { src: optWahu.src, alt: "Wahu logo" },
+  { src: optWhiley.src, alt: "Whiley logo" },
 ];
 
 const clientLogosBottom: LogoItem[] = [
+  { src: optAHM.src, alt: "Astra Honda Motor logo" },
   { src: optAloha.src, alt: "Aloha logo" },
   { src: optAsri.src, alt: "ASRI logo" },
-  { src: optBraun.src, alt: "BBraun logo" },
+  { src: optBI.src, alt: "Bank Indonesia logo" },
   { src: optCafe.src, alt: "Cafe & Brasserie Expo Indonesia logo" },
+  { src: optEiger.src, alt: "Eiger logo" },
   { src: optFhi.src, alt: "Food & Hotel Indonesia logo" },
+  { src: optFlavor.src, alt: "Flavor logo" },
   { src: optGrandGalaxy.src, alt: "Grand Galaxy Park logo" },
+  { src: optGMNI.src, alt: "GMNI logo" },
   { src: optJazzKebun.src, alt: "Jazz di Kebun logo" },
   { src: optKalbe.src, alt: "Kalbe Farma logo" },
-  { src: optMazda.src, alt: "Kalbe Farma logo" },
-  { src: optMoi.src, alt: "Kalbe Farma logo" },
-  { src: optPanorama.src, alt: "Kalbe Farma logo" },
-  { src: optPermata.src, alt: "Kalbe Farma logo" },
-  { src: optPetronas.src, alt: "Kalbe Farma logo" },
-  { src: optQnb.src, alt: "Kalbe Farma logo" },
-  { src: optWhiley.src, alt: "Kalbe Farma logo" },
+  { src: optKemlu.src, alt: "Kemlu logo" },
+  { src: optKLH.src, alt: "Kementerian Lingkungan Hidup logo" },
+  { src: optKompas.src, alt: "Kompas logo" },
+  { src: optNuanu.src, alt: "Nuanu logo" },
+  { src: optPanorama.src, alt: "Panorama Media logo" },
+  { src: optPermata.src, alt: "Permata Bank logo" },
+  { src: optPetronas.src, alt: "Petronas logo" },
+  { src: optPLN.src, alt: "Perusahaan Listrik Negara logo" },
+  { src: optPropak.src, alt: "Propak logo" },
+  { src: optQnb.src, alt: "QNB logo" },
+  { src: optSanta.src, alt: "SMP Santa Maria logo" },
+  { src: optXLSmart.src, alt: "XL Smart logo" },
 ];
 ---
 
