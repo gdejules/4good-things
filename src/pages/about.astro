@@ -176,12 +176,15 @@ const rLadder = [
 <BaseLayout>
   <section
     id="about-header"
-    class="relative min-h-screen w-full bg-cover bg-center bg-no-repeat flex items-end"
-    style={`background-image: url('${optimizedBg.src}');`}>
+    class="relative top-0 h-screen"
+    style={`background-image: url('${optimizedBg.src}');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50% 100%;`}>
     <div
-      class="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-forest-shadow">
+      class="z-10 absolute inset-0 bg-linear-to-b from-transparent via-transparent to-forest-shadow">
       <div
-        class="wrapper h-full grid-rows-2 py-custom-xl pt-28 max-md:justify-end">
+        class="z-50 absolute wrapper bottom-0 inset-x-0 py-custom-xl max-md:justify-end">
         <div
           class="col-span-8 col-end-11 row-end-3 flex flex-col justify-start items-center gap-custom-s">
           <h1
