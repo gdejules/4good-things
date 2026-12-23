@@ -85,10 +85,14 @@ export default function Navigation({ logoImage }: Prop) {
         document.querySelector<HTMLElement>(".main-navigation");
       if (!navigation) return;
 
+      const blurLayer =
+        navigation.querySelector<HTMLElement>(".blur-layer");
+      if (!blurLayer) return;
+
       const updateScrollState = (atTop: boolean) => {
         navigation.classList.toggle("bg-transparent", atTop);
         navigation.classList.toggle("bg-warm-alabaster/16", !atTop);
-        navigation.classList.toggle("backdrop-blur-sm", !atTop);
+        blurLayer.classList.toggle("backdrop-blur-sm", !atTop);
       };
 
       let lastScrollY = window.scrollY;
@@ -170,9 +174,14 @@ export default function Navigation({ logoImage }: Prop) {
 
   return (
     <header className="main-navigation fixed place-self-center inset-x-0 top-0 z-50 section py-custom-xs-s">
-      <div className="max-w-600 mx-auto px-custom-l-xl flex justify-between items-center max-xl:px-0 max-md:mx-6 max-xl:mx-10">
+      <div className="blur-layer pointer-events-none absolute inset-0 z-0"></div>
+      <div className="relative z-10 max-w-600 mx-auto px-custom-l-xl flex justify-between items-center max-xl:px-0 max-md:mx-6 max-xl:mx-10">
         <a href={homeButton.href}>
-          <img src={logoImage.src} alt={logoImage.alt} className="w-auto" />
+          <img
+            src={logoImage.src}
+            alt={logoImage.alt}
+            className="w-auto"
+          />
         </a>
         <nav>
           <span id="nav-label" hidden>
